@@ -4,3 +4,4 @@ O status de cada tarefa fica no cabeçalho do próprio arquivo. Modelo: [`../mod
 
 - [0001 — Regras e fluxo de trabalho](0001-regras-e-fluxo-de-trabalho.md)
 - [0002 — Esqueleto do projeto Expo](0002-esqueleto-expo.md)
+- [0003 — Quebras de linha (LF) com `.gitattributes` e backlog](0003-quebras-de-linha.md)

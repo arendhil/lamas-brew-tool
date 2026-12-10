@@ -1,0 +1,12 @@
+# Backlog
+
+Itens deixados para o futuro. Só é editado dentro de um plano aprovado (normalmente no fechamento de uma
+tarefa). Um item daqui não autoriza nada: para ser feito, vira tarefa e segue o fluxo do `CLAUDE.md`.
+Quando vira tarefa, a coluna "Tarefa" recebe o link.
+
+| Data | Origem | Item | Tarefa |
+|---|---|---|---|
+| 2026-12-09 | 0001 | Script `check:tarefas` que confere os arquivos de tarefa (checklist, status), encadeado no `npm run check`. | |
+| 2026-12-09 | 0001 | Conferir na documentação do Claude Code o formato das regras de bloqueio com caminho absoluto no Windows (`//c/...`) em `.claude/settings.json`. | |
+| 2026-12-09 | 0002, paranoico item 10 | `.claude/settings.json` libera `Edit/Write(docs/tarefas/**)`, mais do que a exceção da trava (só a tarefa corrente e o `README.md`): permite editar tarefas fechadas, inclusive planos aprovados, sem pedido de permissão. | |
+| 2026-12-10 | 0002, fechamento | Reavaliar as 22 vulnerabilidades moderadas do `npm audit` (`minimatch` antigo via `jest`/`jest-expo` e `@expo/fingerprint`) quando o SDK atualizar. | |

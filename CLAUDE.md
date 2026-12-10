@@ -17,6 +17,8 @@ O código antigo está em `C:\repos\clientes\lamas-app` e serve **apenas como re
 - `docs/legado.md`: inventário do app antigo (telas, fórmulas, constantes, bugs conhecidos).
 - `docs/escopo.md`: fases e decisões em aberto.
 - `docs/tarefas/`: um arquivo por tarefa (`NNNN-<slug>.md`) e o índice `README.md` (só links).
+- `docs/backlog.md`: itens deixados para o futuro. Só é editado dentro de um plano aprovado (normalmente no
+  fechamento); um item do backlog não autoriza nada.
 - `docs/modelo-tarefa.md`: modelo do arquivo de tarefa, com o checklist de fechamento.
 - `.claude/agents/`: revisores `enxugador` e `paranoico` (só leitura).
 - Lógica cervejeira num módulo puro (`src/brewing/`), sem dependência de React/Expo.

@@ -47,5 +47,6 @@ Desvios do plano, bugs encontrados e novas versões do plano, cada um com data e
 - [ ] Documentação atualizada
 - [ ] Diagramas atualizados, quando houver (`docs/arquitetura/`)
 - [ ] Erros e revisões registrados
+- [ ] Pendências deixadas para depois registradas em `docs/backlog.md` (ou "nenhuma")
 - [ ] Status "fechada"
 - [ ] Commit feito (hash)
