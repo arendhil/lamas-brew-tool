@@ -264,6 +264,16 @@ Os dois revisores chegaram a várias conclusões iguais. Itens equivalentes apar
   que os agentes `enxugador` e `paranoico` aparecem e (b) tentar ler um `pass.txt` inexistente na raiz
   e confirmar que a mensagem é de bloqueio, não de arquivo inexistente. O formato de caminho absoluto no
   Windows (`//c/...`) das regras de bloqueio do legado também precisa dessa confirmação.
+- **2026-12-09, pendência resolvida em sessão aberta em `lamas-brew-tool`** (registro autorizado pelo
+  usuário no chat: "Pode registrar").
+  (a) `enxugador` e `paranoico` aparecem na lista de tipos de agente, com `Read, Grep, Glob`.
+  (b) Leitura de `pass.txt` (inexistente) na raiz: a ferramenta Read respondeu "File is in a directory
+  that is denied by your permission settings"; `cat` pelo shell também foi negado por permissão. O bloqueio
+  `Read(**/pass.txt)` funciona.
+  **Ainda pendente:** o teste não valida as regras de caminho absoluto `//c/repos/clientes/lamas-app/...`,
+  porque quem bloqueou foi a regra relativa. O prefixo `//` parece correto, mas a forma da letra do drive
+  no Windows precisa ser conferida na documentação do Claude Code. Os arquivos reais do legado não foram
+  usados no teste. Se precisar de correção, vira tarefa nova.
 - Esta tarefa usa a estrutura antiga, com 8 seções, porque é anterior ao modelo de 7 seções que ela mesma criou.
 
 ## 8. Fechamento
@@ -278,7 +288,8 @@ Arquivos tocados (batem com o plano aprovado):
 - [x] Verificação: `git check-ignore` confirma `pass.txt`, `*.keystore`, `.env`, `*.pem`, `credentials.json`, `.claude/settings.local.json`
 - [x] Verificação: nenhuma referência a ADR ou a `docs/decisoes` fora desta tarefa (houve só um falso positivo: "p**adr**ão")
 - [x] `settings.json` com JSON válido
-- [ ] Agentes listados e bloqueio de leitura funcionando: **pendente** (ver Erros e revisões)
+- [x] Agentes listados e bloqueio de leitura funcionando (conferido em 2026-12-09, ver Erros e revisões)
+- [ ] Formato das regras de caminho absoluto no Windows (`//c/...`): **pendente** de conferência na documentação
 - [x] Documentação atualizada
 - [x] Erros e revisões registrados
 - [x] Commit inicial do repositório (primeiro commit da branch `main`)
