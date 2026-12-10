@@ -3,6 +3,16 @@ node_modules/
 dist/
 web-build/
 coverage/
+expo-env.d.ts
+.metro-health-check*
+*.tsbuildinfo
+npm-debug.*
+*.orig.*
+
+# pastas nativas geradas (expo prebuild / run)
+ios/
+android/
+.kotlin/
 
 # segredos
 *.keystore

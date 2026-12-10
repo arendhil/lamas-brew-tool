@@ -1,0 +1,5 @@
+# Documentação e configuração do Claude não são formatadas pelo Prettier
+# (o plano aprovado de uma tarefa não pode ser reescrito).
+docs/
+.claude/
+*.md

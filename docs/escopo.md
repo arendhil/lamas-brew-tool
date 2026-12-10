@@ -8,6 +8,17 @@
 - `.gitignore` de segredos; EAS configurado (perfis development/preview/production).
 - Tema visual básico a partir da identidade Lamas.
 
+Fatias (tarefa 0002):
+- **0002:** esqueleto Expo (SDK 58) + TypeScript strict + ESLint/Prettier + Jest; `src/brewing/` protegido por lint.
+- **0003:** navegação (expo-router), i18n (pt-BR) e tema básico.
+- **0004:** EAS (perfis). Depende das decisões em aberto 1 e 3.
+- Depois: script `check:tarefas` (pendência da 0001), encadeado no `npm run check`.
+
+Pendências de processo:
+- `.claude/settings.json` libera `Edit/Write(docs/tarefas/**)`, mais do que a exceção da trava de aprovação
+  (só a tarefa corrente e o `README.md`). Apontado pelo paranoico na 0002; vira tarefa própria.
+- Conferir o formato das regras de bloqueio com caminho absoluto no Windows (`//c/...`), pendente da 0001.
+
 ## Fase 1 — Calculadoras (paridade com o legado, já corrigido)
 - Conversor de unidades (temperatura, massa, volume, pressão, cor).
 - ABV por densímetro (com correção de temperatura) e por refratômetro (com WCF).

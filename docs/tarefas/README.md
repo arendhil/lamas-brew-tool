@@ -3,3 +3,4 @@
 O status de cada tarefa fica no cabeçalho do próprio arquivo. Modelo: [`../modelo-tarefa.md`](../modelo-tarefa.md).
 
 - [0001 — Regras e fluxo de trabalho](0001-regras-e-fluxo-de-trabalho.md)
+- [0002 — Esqueleto do projeto Expo](0002-esqueleto-expo.md)
