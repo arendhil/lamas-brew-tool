@@ -6,3 +6,4 @@ O status de cada tarefa fica no cabeçalho do próprio arquivo. Modelo: [`../mod
 - [0002 — Esqueleto do projeto Expo](0002-esqueleto-expo.md)
 - [0003 — Quebras de linha (LF) com `.gitattributes` e backlog](0003-quebras-de-linha.md)
 - [0004 — Navegação, i18n e tema básico](0004-navegacao-i18n-tema.md)
+- [0005 — README do projeto](0005-readme.md)
