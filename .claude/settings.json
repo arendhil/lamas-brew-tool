@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(docs/tarefas/**)",
+      "Write(docs/tarefas/**)"
+    ],
+    "deny": [
+      "Read(**/pass.txt)",
+      "Read(**/*.keystore)",
+      "Read(**/*.jks)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.pem)",
+      "Read(//c/repos/clientes/lamas-app/pass.txt)",
+      "Read(//c/repos/clientes/lamas-app/*.keystore)"
+    ]
+  }
+}

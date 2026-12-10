@@ -1,0 +1,27 @@
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+
+# segredos
+*.keystore
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.env
+.env.*
+!.env.example
+pass.txt
+*.pem
+credentials.json
+google-services.json
+GoogleService-Info.plist
+.claude/settings.local.json
+*.log
+
+# sistemas
+.DS_Store
+Thumbs.db
