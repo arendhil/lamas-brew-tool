@@ -10,3 +10,8 @@ Quando vira tarefa, a coluna "Tarefa" recebe o link.
 | 2026-12-09 | 0001 | Conferir na documentação do Claude Code o formato das regras de bloqueio com caminho absoluto no Windows (`//c/...`) em `.claude/settings.json`. | |
 | 2026-12-09 | 0002, paranoico item 10 | `.claude/settings.json` libera `Edit/Write(docs/tarefas/**)`, mais do que a exceção da trava (só a tarefa corrente e o `README.md`): permite editar tarefas fechadas, inclusive planos aprovados, sem pedido de permissão. | |
 | 2026-12-10 | 0002, fechamento | Reavaliar as 22 vulnerabilidades moderadas do `npm audit` (`minimatch` antigo via `jest`/`jest-expo` e `@expo/fingerprint`) quando o SDK atualizar. | |
+| 2026-12-10 | 0004 | Tema escuro: hoje há um tema único (claro, `userInterfaceStyle: "light"`). | |
+| 2026-12-10 | 0004 | Trocar a navegação em pilha por abas quando houver Receitas (Fase 2). | |
+| 2026-12-10 | 0004, enxugador item 7 | Reavaliar `experiments.typedRoutes` (rotas tipadas); rejeitado agora porque o typecheck dependeria de `.expo/types`, gerado e ignorado. | |
+| 2026-12-10 | 0004, paranoico item 7 | Regra para a Fase 2: nenhuma rota executa ação destrutiva (ex.: excluir receita) a partir de parâmetros, porque toda rota pode ser aberta por deep link (`scheme` `lamasbrewtool`). | |
+| 2026-12-10 | 0004, paranoico item 7 | Conferir ou desativar a rota de depuração `_sitemap` do expo-router em produção, antes da Fase 5. | |

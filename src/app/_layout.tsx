@@ -1,0 +1,23 @@
+import { Stack } from "expo-router/stack";
+import { StatusBar } from "expo-status-bar";
+
+import { t } from "@/i18n";
+import { colors } from "@/theme";
+
+export default function RootLayout() {
+  return (
+    <>
+      <StatusBar style="light" />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: colors.headerBackground },
+          headerTintColor: colors.headerText,
+          contentStyle: { backgroundColor: colors.background },
+        }}
+      >
+        <Stack.Screen name="index" options={{ title: t("home.title") }} />
+        <Stack.Screen name="about" options={{ title: t("about.title") }} />
+      </Stack>
+    </>
+  );
+}

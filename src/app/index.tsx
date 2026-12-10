@@ -1,0 +1,51 @@
+import { Link } from "expo-router";
+import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
+
+import { t } from "@/i18n";
+import { colors, spacing } from "@/theme";
+
+export default function HomeScreen() {
+  return (
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      contentContainerStyle={styles.content}
+    >
+      <Text style={styles.title}>{t("app.name")}</Text>
+      <Text style={styles.body}>{t("home.subtitle")}</Text>
+      <Text style={styles.body}>{t("home.comingSoon")}</Text>
+      <Link href="/about" asChild>
+        <Pressable accessibilityRole="button" style={styles.button}>
+          <Text style={styles.buttonText}>{t("home.about")}</Text>
+        </Pressable>
+      </Link>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: {
+    padding: spacing.lg,
+    gap: spacing.md,
+  },
+  title: {
+    color: colors.text,
+    fontSize: 28,
+    fontWeight: "bold",
+  },
+  body: {
+    color: colors.text,
+    fontSize: 16,
+  },
+  button: {
+    backgroundColor: colors.buttonBackground,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
+    borderRadius: spacing.sm,
+    alignSelf: "flex-start",
+  },
+  buttonText: {
+    color: colors.buttonText,
+    fontSize: 16,
+    fontWeight: "bold",
+  },
+});

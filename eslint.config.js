@@ -3,8 +3,11 @@ const { defineConfig } = require("eslint/config");
 const expoConfig = require("eslint-config-expo/flat");
 const prettierConfig = require("eslint-config-prettier/flat");
 
-const brewingPurityMessage =
-  "src/brewing/ é lógica cervejeira pura: sem React, React Native, Expo nem código de fora da pasta.";
+const purityMessage =
+  "Módulo puro (src/brewing/, src/i18n/): sem React, React Native, Expo nem código de fora da própria pasta.";
+
+// Qualquer segmento ".." no caminho (cobre "../x", "./../x", "a/../b").
+const parentPathSelector = "[source.value=/(^|\\/)\\.\\.(\\/|$)/]";
 
 module.exports = defineConfig([
   expoConfig,
@@ -14,7 +17,7 @@ module.exports = defineConfig([
   },
   // Mantenha este bloco por último: um bloco posterior poderia sobrescrever a regra.
   {
-    files: ["src/brewing/**"],
+    files: ["src/brewing/**", "src/i18n/**"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -32,12 +35,12 @@ module.exports = defineConfig([
                 "expo/*",
                 "expo-*",
                 "@expo/*",
+                "@/*",
+                "@/**",
+                "../*",
+                "../**",
               ],
-              message: brewingPurityMessage,
-            },
-            {
-              group: ["../*", "../**"],
-              message: brewingPurityMessage,
+              message: purityMessage,
             },
           ],
         },
@@ -46,11 +49,20 @@ module.exports = defineConfig([
         "error",
         {
           selector: "CallExpression[callee.name='require']",
-          message: brewingPurityMessage,
+          message: purityMessage,
+        },
+        { selector: "ImportExpression", message: purityMessage },
+        {
+          selector: `ImportDeclaration${parentPathSelector}`,
+          message: purityMessage,
         },
         {
-          selector: "ImportExpression",
-          message: brewingPurityMessage,
+          selector: `ExportAllDeclaration${parentPathSelector}`,
+          message: purityMessage,
+        },
+        {
+          selector: `ExportNamedDeclaration${parentPathSelector}`,
+          message: purityMessage,
         },
       ],
     },
