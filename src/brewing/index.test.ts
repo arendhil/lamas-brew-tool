@@ -2,12 +2,13 @@
 import { INTERNAL_UNITS } from "./index";
 
 describe("brewing", () => {
-  it("usa unidades internas métricas", () => {
+  it("usa unidades internas métricas, derivadas da tabela de unidades", () => {
     expect(INTERNAL_UNITS).toEqual({
-      volume: "L",
-      mass: "kg",
       temperature: "°C",
-      gravity: "SG",
+      mass: "kg",
+      volume: "L",
+      pressure: "bar",
+      color: "EBC",
     });
   });
 });

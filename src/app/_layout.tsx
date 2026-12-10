@@ -17,6 +17,10 @@ export default function RootLayout() {
       >
         <Stack.Screen name="index" options={{ title: t("home.title") }} />
         <Stack.Screen name="about" options={{ title: t("about.title") }} />
+        <Stack.Screen
+          name="converter"
+          options={{ title: t("converter.title") }}
+        />
       </Stack>
     </>
   );

@@ -15,3 +15,4 @@ Quando vira tarefa, a coluna "Tarefa" recebe o link.
 | 2026-12-10 | 0004, enxugador item 7 | Reavaliar `experiments.typedRoutes` (rotas tipadas); rejeitado agora porque o typecheck dependeria de `.expo/types`, gerado e ignorado. | |
 | 2026-12-10 | 0004, paranoico item 7 | Regra para a Fase 2: nenhuma rota executa ação destrutiva (ex.: excluir receita) a partir de parâmetros, porque toda rota pode ser aberta por deep link (`scheme` `lamasbrewtool`). | |
 | 2026-12-10 | 0004, paranoico item 7 | Conferir ou desativar a rota de depuração `_sitemap` do expo-router em produção, antes da Fase 5. | |
+| 2026-12-10 | 0006, paranoico item 1 | Conferir num aparelho (Expo Go, iOS e Android) que o teclado dos campos de temperatura do conversor tem a tecla "-" e aceita vírgula ou ponto. Sem aparelho nem emulador na máquina de desenvolvimento, não foi verificado no fechamento da 0006. | |

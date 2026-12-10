@@ -12,7 +12,12 @@ export default function HomeScreen() {
     >
       <Text style={styles.title}>{t("app.name")}</Text>
       <Text style={styles.body}>{t("home.subtitle")}</Text>
-      <Text style={styles.body}>{t("home.comingSoon")}</Text>
+      <Text style={styles.heading}>{t("home.calculators")}</Text>
+      <Link href="/converter" asChild>
+        <Pressable accessibilityRole="button" style={styles.button}>
+          <Text style={styles.buttonText}>{t("converter.title")}</Text>
+        </Pressable>
+      </Link>
       <Link href="/about" asChild>
         <Pressable accessibilityRole="button" style={styles.button}>
           <Text style={styles.buttonText}>{t("home.about")}</Text>
@@ -30,6 +35,11 @@ const styles = StyleSheet.create({
   title: {
     color: colors.text,
     fontSize: 28,
+    fontWeight: "bold",
+  },
+  heading: {
+    color: colors.text,
+    fontSize: 20,
     fontWeight: "bold",
   },
   body: {

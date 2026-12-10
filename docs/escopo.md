@@ -22,6 +22,17 @@ Itens deixados para depois: ver `docs/backlog.md`.
 - IBU (Tinseth calculado pela fórmula, com vários lúpulos).
 - Testes de paridade com os valores do legado (ver `docs/legado.md`).
 - Novas candidatas: carbonatação (priming e pressão de CO₂), inoculação (taxa de fermento).
+- Nas calculadoras, cada campo deixa escolher a unidade (ex.: °C/°F); internamente tudo é métrico
+  (decisão de 2026-12-10, tarefa 0006).
+
+Fatias da Fase 1 (decididas em 2026-12-10, tarefa 0006), nesta ordem:
+1. Conversor de unidades, leitura de números (B6) e menu de calculadoras — feita (0006).
+2. Correção de temperatura do densímetro (B5), com o campo com escolha de unidade.
+3. ABV por densímetro.
+4. Refratômetro com WCF, absorvendo a tela "correção de álcool".
+5. IBU (Tinseth pela fórmula, com vários lúpulos).
+6. Carbonatação.
+7. Inoculação de fermento.
 
 ## Fase 2 — Receitas
 - Criar, editar, duplicar e excluir receitas, salvas localmente (SQLite).
