@@ -3,26 +3,54 @@
 Calculadora cervejeira para Android e iOS, feita com Expo (React Native) e TypeScript. É a reconstrução
 de um app de 2016, feito em PhoneGap e retirado das lojas por incompatibilidade com as APIs atuais.
 
-**Situação:** Fase 0 (setup). O app ainda não está publicado nas lojas. Fases e decisões em aberto:
-[`docs/escopo.md`](docs/escopo.md).
+**Situação:** Fase 1 (calculadoras). O app ainda não está publicado nas lojas. Fases e decisões em
+aberto: [`docs/escopo.md`](docs/escopo.md).
 
 ## Pré-requisitos
 
 - Node.js (versão usada no desenvolvimento em 2026-12: Node 26.12, com o npm que vem junto). Confira os
   requisitos do Expo SDK 58 se usar outra versão.
-- App **Expo Go** no celular, para testar sem build nativo.
+- App **Expo Go** no celular, para testar sem build nativo (ver [Testar no celular](#testar-no-celular)).
 - Opcional: Android Studio com um emulador. Simulador de iOS só existe no macOS (Xcode).
+
+## Testar no celular
+
+Hoje o caminho é o **Expo Go**. Quando houver builds de desenvolvimento pelo EAS, eles entram aqui.
+
+1. Instale o Expo Go no celular (Play Store ou App Store). Ele precisa ser compatível com o SDK do
+   projeto (ver [Stack e versões](#stack-e-versões)). No Android, versões anteriores do Expo Go podem
+   ser instaladas pela página do Expo; no iOS, não.
+2. Na pasta do projeto, instale as dependências (na primeira vez e sempre que o `package-lock.json`
+   mudar):
+
+   ```sh
+   npm ci
+   ```
+
+3. Ainda na pasta do projeto, depois do `npm ci`, inicie o servidor de desenvolvimento:
+
+   ```sh
+   npx expo start
+   ```
+
+   `npm start` faz o mesmo e é o recomendado, porque usa sempre o Expo instalado no projeto. Fora da
+   pasta, ou antes do `npm ci`, o `npx` baixaria o Expo mais recente, que pode ser de outro SDK.
+4. Leia o QR code que aparece no terminal: no Android, pelo próprio Expo Go; no iOS, pela câmera.
+
+Dicas:
+
+- Celular e computador precisam estar na mesma rede Wi-Fi. Use uma rede confiável: qualquer aparelho
+  da rede consegue baixar o app em desenvolvimento. No firewall do Windows, libere só redes privadas.
+- Fora da mesma rede, `npx expo start --tunnel`. Atenção: na primeira vez ele instala um pacote de
+  túnel, e o app fica acessível numa URL pública enquanto o servidor roda. Se ele alterar o
+  `package.json` ou o `package-lock.json`, essas mudanças não vão para o commit.
+- Se algo ficar preso no cache: `npx expo start --clear`.
+- No terminal, `r` recarrega o app (o próprio terminal lista os outros atalhos). No celular, sacudir o
+  aparelho abre o menu de desenvolvimento.
 
 ## Comandos
 
-Primeiros passos:
-
-```sh
-npm ci       # instala as dependências exatamente como no package-lock.json
-npm start    # abre o Metro; leia o QR code com o Expo Go
-```
-
-Scripts (`npm run <script>`):
+Scripts (`npm run <script>`). `npm start` é o mesmo que `npx expo start`:
 
 | Script | O que faz |
 |---|---|
@@ -62,6 +90,7 @@ dependências com `npx expo install <pacote>`, que escolhe a versão compatível
 
 - `src/app/`: só rotas do expo-router (cada arquivo é uma tela).
 - `src/brewing/`: lógica cervejeira pura, sem React nem Expo (o lint impede esses imports).
+- `src/components/`: campos e componentes reutilizáveis entre as telas.
 - `src/i18n/`: textos da interface (pt-BR).
 - `src/theme.ts`: cores e espaçamentos.
 
