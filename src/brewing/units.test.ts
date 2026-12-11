@@ -2,6 +2,8 @@
 import {
   MAX_ABS_INPUT,
   QUANTITY_IDS,
+  baseUnit,
+  inRange,
   convert,
   unitsOf,
   validate,
@@ -106,5 +108,40 @@ describe("validate", () => {
     expect(validate("mass", MAX_ABS_INPUT + 1, "g")).toBe("tooLarge");
     expect(validate("temperature", -(MAX_ABS_INPUT + 1), "C")).toBe("tooLarge");
     expect(validate("mass", Number.POSITIVE_INFINITY, "g")).toBe("tooLarge");
+  });
+});
+
+describe("validate com faixa", () => {
+  const water = { min: 0, max: 100 };
+
+  it("aceita os extremos em °F apesar do arredondamento", () => {
+    expect(validate("temperature", 32, "F", water)).toBe("ok");
+    expect(validate("temperature", 212, "F", water)).toBe("ok");
+  });
+
+  it("recusa abaixo e acima da faixa", () => {
+    expect(validate("temperature", -0.1, "C", water)).toBe("belowMin");
+    expect(validate("temperature", 212.1, "F", water)).toBe("aboveMax");
+  });
+
+  it("verifica grande demais antes da faixa", () => {
+    expect(validate("temperature", MAX_ABS_INPUT + 1, "C", water)).toBe(
+      "tooLarge",
+    );
+  });
+
+  it("inRange usa a mesma tolerância", () => {
+    expect(inRange(convert("temperature", 212, "F", "C"), water)).toBe(true);
+    expect(inRange(100.001, water)).toBe(false);
+  });
+});
+
+describe("gravity", () => {
+  it("tem a SG como base e única unidade", () => {
+    expect(unitsOf("gravity")).toEqual(["SG"]);
+    expect(baseUnit("gravity")).toBe("SG");
+    expect(validate("gravity", 1050, "SG", { min: 0.98, max: 1.2 })).toBe(
+      "aboveMax",
+    );
   });
 });

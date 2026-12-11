@@ -3,6 +3,7 @@ import { renderRouter, screen } from "expo-router/testing-library";
 
 import AboutScreen from "../app/about";
 import ConverterScreen from "../app/converter";
+import HydrometerScreen from "../app/hydrometer";
 import HomeScreen from "../app/index";
 import RootLayout from "../app/_layout";
 import { t } from "../i18n";
@@ -33,5 +34,18 @@ describe("navegação", () => {
 
     expect(screen).toHavePathname("/converter");
     expect(screen.getByText(t("converter.hint"))).toBeTruthy();
+  });
+
+  it("vai do Início para a Correção de temperatura do densímetro", async () => {
+    await renderRouter({
+      _layout: RootLayout,
+      index: HomeScreen,
+      hydrometer: HydrometerScreen,
+    });
+
+    await fireEvent.press(screen.getByText(t("hydrometer.title")));
+
+    expect(screen).toHavePathname("/hydrometer");
+    expect(screen.getByText(t("hydrometer.hint"))).toBeTruthy();
   });
 });

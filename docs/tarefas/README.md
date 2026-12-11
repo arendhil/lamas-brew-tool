@@ -8,3 +8,4 @@ O status de cada tarefa fica no cabeçalho do próprio arquivo. Modelo: [`../mod
 - [0004 — Navegação, i18n e tema básico](0004-navegacao-i18n-tema.md)
 - [0005 — README do projeto](0005-readme.md)
 - [0006 — Conversor de unidades e leitura de números](0006-conversor-de-unidades.md)
+- [0007 — Correção de temperatura do densímetro](0007-correcao-temperatura-densimetro.md)

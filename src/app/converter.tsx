@@ -1,40 +1,33 @@
 import { useState } from "react";
-import {
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  type KeyboardTypeOptions,
-} from "react-native";
+import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
 import {
-  QUANTITIES,
   QUANTITY_IDS,
-  convert,
   unitSymbol,
   unitsOf,
-  validate,
   type Quantity,
   type UnitOf,
 } from "@/brewing";
-import { t, type MessageKey } from "@/i18n";
-import { formatDecimal, parseDecimal } from "@/i18n/number";
+import {
+  errorMessage,
+  formatInUnit,
+  keyboardFor,
+  readQuantity,
+} from "@/components/quantity-input";
+import { t } from "@/i18n";
 import { colors, spacing } from "@/theme";
 
 type Edit<Q extends Quantity> = { unit: UnitOf<Q>; text: string };
 
 type SectionState = {
   values: Record<string, string>;
-  error: MessageKey | null;
+  error: string | null;
 };
 
-function belowMinMessage(quantity: Quantity): MessageKey {
-  return QUANTITIES[quantity].minBase < 0
-    ? "number.belowAbsoluteZero"
-    : "number.negative";
-}
+/** Só grandezas com 2 ou mais unidades têm o que converter. */
+const CONVERTIBLE = QUANTITY_IDS.filter(
+  (quantity) => unitsOf(quantity).length > 1,
+);
 
 /** Texto de cada campo da grandeza a partir do campo editado. */
 function sectionState<Q extends Quantity>(
@@ -45,35 +38,21 @@ function sectionState<Q extends Quantity>(
   if (!edit) return { values, error: null };
   values[edit.unit] = edit.text;
 
-  const parsed = parseDecimal(edit.text);
-  if (parsed.status === "empty") return { values, error: null };
-  if (parsed.status === "invalid") return { values, error: "number.invalid" };
-
-  const validation = validate(quantity, parsed.value, edit.unit);
-  if (validation === "belowMin") {
-    return { values, error: belowMinMessage(quantity) };
+  const status = readQuantity(edit.text, quantity, edit.unit);
+  if (status.status !== "ok") {
+    const symbol = unitSymbol(quantity, edit.unit);
+    return {
+      values,
+      error: errorMessage(status, quantity, edit.unit, { symbol }),
+    };
   }
-  if (validation === "tooLarge") return { values, error: "number.tooLarge" };
 
   for (const unit of unitsOf(quantity)) {
-    if (unit !== edit.unit) {
-      values[unit] = formatDecimal(
-        convert(quantity, parsed.value, edit.unit, unit),
-      );
-    }
+    if (unit !== edit.unit)
+      values[unit] = formatInUnit(quantity, status.base, unit);
   }
   return { values, error: null };
 }
-
-function keyboardFor(quantity: Quantity): KeyboardTypeOptions {
-  if (QUANTITIES[quantity].minBase >= 0) return "decimal-pad";
-  // O decimal-pad não tem a tecla "-" (parecer do paranoico, tarefa 0006).
-  return Platform.select<KeyboardTypeOptions>({
-    ios: "numbers-and-punctuation",
-    default: "numeric",
-  });
-}
-
 function QuantitySection<Q extends Quantity>({ quantity }: { quantity: Q }) {
   const [edit, setEdit] = useState<Edit<Q> | null>(null);
   const { values, error } = sectionState(quantity, edit);
@@ -103,7 +82,7 @@ function QuantitySection<Q extends Quantity>({ quantity }: { quantity: Q }) {
       })}
       {error && (
         <Text accessibilityRole="alert" style={styles.error}>
-          {t(error)}
+          {error}
         </Text>
       )}
     </View>
@@ -118,7 +97,7 @@ export default function ConverterScreen() {
       keyboardShouldPersistTaps="handled"
     >
       <Text style={styles.hint}>{t("converter.hint")}</Text>
-      {QUANTITY_IDS.map((quantity) => (
+      {CONVERTIBLE.map((quantity) => (
         <QuantitySection key={quantity} quantity={quantity} />
       ))}
     </ScrollView>

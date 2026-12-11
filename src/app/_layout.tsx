@@ -21,6 +21,10 @@ export default function RootLayout() {
           name="converter"
           options={{ title: t("converter.title") }}
         />
+        <Stack.Screen
+          name="hydrometer"
+          options={{ title: t("hydrometer.title") }}
+        />
       </Stack>
     </>
   );

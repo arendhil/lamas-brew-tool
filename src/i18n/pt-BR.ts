@@ -19,8 +19,22 @@ export const ptBR = {
   "quantity.volume": "Volume",
   "quantity.pressure": "Pressão",
   "quantity.color": "Cor",
+  "quantity.gravity": "Densidade",
   "number.invalid": "Número inválido",
   "number.negative": "Não pode ser negativo",
   "number.belowAbsoluteZero": "Abaixo do zero absoluto",
   "number.tooLarge": "Valor grande demais",
+  "number.range": "Use um valor entre {min} e {max} {unit}",
+  "field.unitLabel": "{field} em {unit}",
+  "hydrometer.title": "Correção de temperatura do densímetro",
+  "hydrometer.hint":
+    "Corrige a leitura do densímetro feita fora da temperatura de calibração.",
+  "hydrometer.reading": "Leitura do densímetro",
+  "hydrometer.sample": "Temperatura da amostra",
+  "hydrometer.calibration": "Temperatura de calibração",
+  "hydrometer.calibrationHint":
+    "Confira no papel dentro do densímetro (em geral 20 °C ou 15,56 °C / 60 °F).",
+  "hydrometer.result": "Leitura corrigida",
+  "hydrometer.coolWarning":
+    "Amostra acima de 60 °C: a leitura fica pouco confiável. Esfrie a amostra antes de medir.",
 } as const;

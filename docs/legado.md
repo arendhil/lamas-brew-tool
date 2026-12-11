@@ -100,7 +100,7 @@ Entradas: Brix original e Brix final.
 | B2 | IBU | O limite de OG manda para o índice 11, que não existe (`NaN` para OG ≥ 1,140). O aviso de log fala em limites de 120 min e 1,110, que não batem com a tabela. | Idem B1 |
 | B3 | IBU | Com tempo vazio ou 0 o app usa a linha 1 (3 min) em vez de 0. | Tempo 0 dá IBU 0 |
 | B4 | IBU | `floor((OG − 1,030) / 0,01)` sofre com ponto flutuante: 1,040 pode cair na coluna de 1,030. | Idem B1 |
-| B5 | Correção de temperatura | A tabela salta de 26,3 (80 °C) para 27,6 (81 °C), passo bem maior que os vizinhos. Provavelmente falta um valor, o que desloca as últimas 6 temperaturas. ❓ | Trocar por fórmula polinomial de correção, validada contra a tabela entre 1 e 80 °C |
+| B5 | Correção de temperatura | A tabela salta de 26,3 (80 °C) para 27,6 (81 °C), passo bem maior que os vizinhos. Provavelmente falta um valor, o que desloca as últimas 6 temperaturas. ❓ | Resolvido na tarefa 0007: trocada pela fórmula polinomial (razão, a mesma do Brewfather). A tabela é a oficial do cliente; ela soma a mesma correção a qualquer leitura (equivale à correção da água), então fica abaixo do Brewfather em mosto denso e quente (1,100 a 60 °C: 1,9 ponto). A fórmula foi validada contra a tabela, com leitura 1,000, entre 1 e 60 °C (0,1 ponto até 40 °C, 0,2 até 50 °C, 0,4 até 60 °C); acima disso a tabela diverge (até 0,94 ponto a 80 °C) e o salto 80→81 °C não é reproduzido |
 | B6 | `convertToFloat` | Números negativos entre −1 e 0 perdem o sinal ("-0,5" vira 0,5). Usa variáveis globais. | Parser de número com locale, com testes |
 | B7 | Refratômetro | OG estimada com aproximação linear e sem WCF. | Fórmula melhor + WCF configurável (padrão 1,04) |
 | B8 | Inoculação | Tela incompleta e fora do menu. | Reescrever (ver escopo) |

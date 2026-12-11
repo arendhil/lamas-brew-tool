@@ -66,4 +66,8 @@ describe("conversor de unidades", () => {
     expect(field("Pressão", "psi").props.value).toBe("14,50");
     expect(screen.getAllByRole("alert")).toHaveLength(1);
   });
+
+  it("não mostra grandezas com uma unidade só (densidade)", () => {
+    expect(screen.queryByText(t("quantity.gravity"))).toBeNull();
+  });
 });

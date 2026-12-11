@@ -1,8 +1,14 @@
 import { Link } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 
-import { t } from "@/i18n";
+import { t, type MessageKey } from "@/i18n";
 import { colors, spacing } from "@/theme";
+
+/** Menu de calculadoras: cada fatia da Fase 1 acrescenta uma linha. */
+const CALCULATORS: readonly { href: string; titleKey: MessageKey }[] = [
+  { href: "/converter", titleKey: "converter.title" },
+  { href: "/hydrometer", titleKey: "hydrometer.title" },
+];
 
 export default function HomeScreen() {
   return (
@@ -13,11 +19,13 @@ export default function HomeScreen() {
       <Text style={styles.title}>{t("app.name")}</Text>
       <Text style={styles.body}>{t("home.subtitle")}</Text>
       <Text style={styles.heading}>{t("home.calculators")}</Text>
-      <Link href="/converter" asChild>
-        <Pressable accessibilityRole="button" style={styles.button}>
-          <Text style={styles.buttonText}>{t("converter.title")}</Text>
-        </Pressable>
-      </Link>
+      {CALCULATORS.map(({ href, titleKey }) => (
+        <Link key={href} href={href} asChild>
+          <Pressable accessibilityRole="button" style={styles.button}>
+            <Text style={styles.buttonText}>{t(titleKey)}</Text>
+          </Pressable>
+        </Link>
+      ))}
       <Link href="/about" asChild>
         <Pressable accessibilityRole="button" style={styles.button}>
           <Text style={styles.buttonText}>{t("home.about")}</Text>

@@ -9,6 +9,7 @@ describe("brewing", () => {
       volume: "L",
       pressure: "bar",
       color: "EBC",
+      gravity: "SG",
     });
   });
 });

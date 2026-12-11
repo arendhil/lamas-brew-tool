@@ -72,6 +72,13 @@ export const QUANTITIES = {
       SRM: { symbol: "SRM", factor: 1.97 },
     },
   },
+  gravity: {
+    base: "SG",
+    minBase: 0,
+    units: {
+      SG: { symbol: "SG", factor: 1 },
+    },
+  },
 } as const satisfies Readonly<Record<string, QuantityDef>>;
 
 export type Quantity = keyof typeof QUANTITIES;
@@ -81,8 +88,21 @@ export type UnitOf<Q extends Quantity> = keyof (typeof QUANTITIES)[Q]["units"] &
 /** Maior módulo aceito na entrada (mantém a formatação longe da notação exponencial). */
 export const MAX_ABS_INPUT = 1_000_000_000;
 
-/** Tolerância para comparar com o mínimo (ex.: −459,67 °F = −273,15 °C com erro de arredondamento). */
-const MIN_TOLERANCE = 1e-9;
+/**
+ * Tolerância para comparar com os limites (ex.: −459,67 °F = −273,15 °C e 212 °F = 100 °C, com erro de
+ * arredondamento binário; parecer do paranoico, tarefa 0007).
+ */
+export const LIMIT_TOLERANCE = 1e-9;
+
+/** Faixa aceita, na unidade base da grandeza. */
+export type Range = { readonly min: number; readonly max: number };
+
+/** Verdadeiro se `base` está na faixa, com a tolerância de arredondamento nos dois lados. */
+export function inRange(base: number, range: Range): boolean {
+  return (
+    base >= range.min - LIMIT_TOLERANCE && base <= range.max + LIMIT_TOLERANCE
+  );
+}
 
 export const QUANTITY_IDS = Object.keys(QUANTITIES) as Quantity[];
 
@@ -132,19 +152,29 @@ export function convert<Q extends Quantity>(
   return fromBase(quantity, toBase(quantity, value, from), to);
 }
 
-export type Validation = "ok" | "belowMin" | "tooLarge";
+export function baseUnit<Q extends Quantity>(quantity: Q): UnitOf<Q> {
+  return QUANTITIES[quantity].base as UnitOf<Q>;
+}
 
-/** Único lugar da regra de limites: mínimo da grandeza e módulo máximo da entrada. */
+export type Validation = "ok" | "belowMin" | "aboveMax" | "tooLarge";
+
+/**
+ * Único lugar da regra de limites. Ordem: número não finito ou grande demais → faixa.
+ * Sem `range`, vale só o mínimo da grandeza (`minBase`). Com `range` (na unidade base), valem os dois lados.
+ */
 export function validate<Q extends Quantity>(
   quantity: Q,
   value: number,
   unit: UnitOf<Q>,
+  range?: Range,
 ): Validation {
   if (!Number.isFinite(value) || Math.abs(value) > MAX_ABS_INPUT) {
     return "tooLarge";
   }
   const base = toBase(quantity, value, unit);
-  if (base < QUANTITIES[quantity].minBase - MIN_TOLERANCE) return "belowMin";
+  const min = range?.min ?? QUANTITIES[quantity].minBase;
+  if (base < min - LIMIT_TOLERANCE) return "belowMin";
+  if (range && base > range.max + LIMIT_TOLERANCE) return "aboveMax";
   return "ok";
 }
 
