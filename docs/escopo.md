@@ -28,7 +28,7 @@ Itens deixados para depois: ver `docs/backlog.md`.
 Fatias da Fase 1 (decididas em 2026-12-10, tarefa 0006), nesta ordem:
 1. Conversor de unidades, leitura de números (B6) e menu de calculadoras — feita (0006).
 2. Correção de temperatura do densímetro (B5), com o campo com escolha de unidade — feita (0007).
-3. ABV por densímetro.
+3. ABV por densímetro — feita (0009).
 4. Refratômetro com WCF, absorvendo a tela "correção de álcool".
 5. IBU (Tinseth pela fórmula, com vários lúpulos).
 6. Carbonatação.

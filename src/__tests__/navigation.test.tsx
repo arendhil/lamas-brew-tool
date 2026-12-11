@@ -1,6 +1,7 @@
 import { fireEvent } from "@testing-library/react-native";
 import { renderRouter, screen } from "expo-router/testing-library";
 
+import AbvScreen from "../app/abv";
 import AboutScreen from "../app/about";
 import ConverterScreen from "../app/converter";
 import HydrometerScreen from "../app/hydrometer";
@@ -47,5 +48,18 @@ describe("navegação", () => {
 
     expect(screen).toHavePathname("/hydrometer");
     expect(screen.getByText(t("hydrometer.hint"))).toBeTruthy();
+  });
+
+  it("vai do Início para o ABV por densímetro", async () => {
+    await renderRouter({
+      _layout: RootLayout,
+      index: HomeScreen,
+      abv: AbvScreen,
+    });
+
+    await fireEvent.press(screen.getByText(t("abv.title")));
+
+    expect(screen).toHavePathname("/abv");
+    expect(screen.getByText(t("abv.hint"))).toBeTruthy();
   });
 });

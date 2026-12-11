@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { StyleSheet, Text, TextInput, View } from "react-native";
 
 import {
   unitSymbol,
@@ -11,6 +11,7 @@ import {
 import { t } from "@/i18n";
 import { colors, spacing } from "@/theme";
 
+import { OptionButtons } from "./option-buttons";
 import {
   errorMessage,
   formatInUnit,
@@ -137,28 +138,18 @@ export function QuantityField({
           selectTextOnFocus
         />
         {units.length > 1 ? (
-          units.map(({ id, symbol }) => {
-            const selected = id === unit;
-            return (
-              <Pressable
-                key={id}
-                accessibilityRole="button"
-                accessibilityLabel={t("field.unitLabel", {
-                  field: label,
-                  unit: symbol,
-                })}
-                accessibilityState={{ selected }}
-                onPress={() => onChangeUnit(id)}
-                style={[styles.unitButton, selected && styles.unitSelected]}
-              >
-                <Text
-                  style={[styles.unitText, selected && styles.unitTextSelected]}
-                >
-                  {symbol}
-                </Text>
-              </Pressable>
-            );
-          })
+          <OptionButtons
+            options={units.map(({ id, symbol }) => ({
+              id,
+              label: symbol,
+              accessibilityLabel: t("field.unitLabel", {
+                field: label,
+                unit: symbol,
+              }),
+            }))}
+            selected={unit}
+            onSelect={onChangeUnit}
+          />
         ) : (
           <Text style={styles.unitText}>{units[0]?.symbol}</Text>
         )}
@@ -196,23 +187,9 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: 16,
   },
-  unitButton: {
-    borderWidth: 1,
-    borderColor: colors.buttonBackground,
-    borderRadius: spacing.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
-  unitSelected: {
-    backgroundColor: colors.buttonBackground,
-  },
   unitText: {
     color: colors.text,
     fontSize: 16,
-  },
-  unitTextSelected: {
-    color: colors.buttonText,
-    fontWeight: "bold",
   },
   error: {
     color: colors.text,

@@ -62,6 +62,12 @@ Arredonda para 2 casas.
    `ABV = (76,08 × (OG − FG) / (1,775 − OG)) × (FG / 0,794)`
 3. Arredonda para 3 casas.
 
+No app novo (tarefa 0009): a correção de temperatura é a fórmula da 0007, com calibração escolhida (padrão
+20 °C), e a fórmula de ABV pode ser escolhida na tela (Hall, padrão, ou a simples 131,25·(OG − FG)). O ABV
+é calculado com a OG e a FG corrigidas **sem arredondar** e exibido com 1 casa; a OG e a FG aparecem com
+3 casas, então refazer a conta com os valores da tela pode dar 0,1 de diferença. FG maior que a OG mostra
+um erro em vez de um ABV negativo.
+
 ### 3. ABV por refratômetro (`refractometerCorrection`)
 
 Entradas: Brix original e Brix final.

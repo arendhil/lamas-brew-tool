@@ -25,6 +25,7 @@ export default function RootLayout() {
           name="hydrometer"
           options={{ title: t("hydrometer.title") }}
         />
+        <Stack.Screen name="abv" options={{ title: t("abv.title") }} />
       </Stack>
     </>
   );

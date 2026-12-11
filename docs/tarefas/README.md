@@ -10,3 +10,4 @@ O status de cada tarefa fica no cabeçalho do próprio arquivo. Modelo: [`../mod
 - [0006 — Conversor de unidades e leitura de números](0006-conversor-de-unidades.md)
 - [0007 — Correção de temperatura do densímetro](0007-correcao-temperatura-densimetro.md)
 - [0008 — README: testar no celular com o Expo Go](0008-readme-expo-go.md)
+- [0009 — ABV por densímetro](0009-abv-densimetro.md)

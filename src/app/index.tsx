@@ -8,6 +8,7 @@ import { colors, spacing } from "@/theme";
 const CALCULATORS: readonly { href: string; titleKey: MessageKey }[] = [
   { href: "/converter", titleKey: "converter.title" },
   { href: "/hydrometer", titleKey: "hydrometer.title" },
+  { href: "/abv", titleKey: "abv.title" },
 ];
 
 export default function HomeScreen() {

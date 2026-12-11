@@ -37,4 +37,19 @@ export const ptBR = {
   "hydrometer.result": "Leitura corrigida",
   "hydrometer.coolWarning":
     "Amostra acima de 60 °C: a leitura fica pouco confiável. Esfrie a amostra antes de medir.",
+  "abv.title": "ABV por densímetro",
+  "abv.hint":
+    "Calcula o teor alcoólico a partir das leituras de OG e FG, corrigidas pela temperatura.",
+  "abv.ogReading": "Leitura da OG",
+  "abv.ogTemperature": "Temperatura da amostra da OG",
+  "abv.fgReading": "Leitura da FG",
+  "abv.fgTemperature": "Temperatura da amostra da FG",
+  "abv.formula": "Fórmula",
+  "abv.formulaLabel": "Fórmula {formula}",
+  "abv.formula.hall": "Hall",
+  "abv.formula.simple": "Simples",
+  "abv.ogCorrected": "OG corrigida",
+  "abv.fgCorrected": "FG corrigida",
+  "abv.result": "ABV",
+  "abv.fgAboveOg": "A FG não pode ser maior que a OG.",
 } as const;
