@@ -10,6 +10,7 @@ const CALCULATORS: readonly { href: string; titleKey: MessageKey }[] = [
   { href: "/hydrometer", titleKey: "hydrometer.title" },
   { href: "/abv", titleKey: "abv.title" },
   { href: "/refractometer", titleKey: "refractometer.title" },
+  { href: "/ibu", titleKey: "ibu.title" },
 ];
 
 export default function HomeScreen() {

@@ -6,6 +6,7 @@ export * from "./units";
 export * from "./hydrometer";
 export * from "./abv";
 export * from "./refractometer";
+export * from "./ibu";
 
 // Unidades internas: sempre métricas. Conversões só na entrada e na exibição.
 // Derivadas da tabela de unidades, que é a única fonte (tarefa 0006).

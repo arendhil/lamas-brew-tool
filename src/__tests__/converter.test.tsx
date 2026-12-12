@@ -67,9 +67,11 @@ describe("conversor de unidades", () => {
     expect(screen.getAllByRole("alert")).toHaveLength(1);
   });
 
-  it("não mostra grandezas com uma unidade só (densidade, Brix, fator)", () => {
+  it("não mostra grandezas com uma unidade só", () => {
     expect(screen.queryByText(t("quantity.gravity"))).toBeNull();
     expect(screen.queryByText(t("quantity.brix"))).toBeNull();
     expect(screen.queryByText(t("quantity.factor"))).toBeNull();
+    expect(screen.queryByText(t("quantity.percent"))).toBeNull();
+    expect(screen.queryByText(t("quantity.time"))).toBeNull();
   });
 });

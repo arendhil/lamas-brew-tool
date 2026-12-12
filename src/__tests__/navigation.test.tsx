@@ -5,6 +5,7 @@ import AbvScreen from "../app/abv";
 import AboutScreen from "../app/about";
 import ConverterScreen from "../app/converter";
 import HydrometerScreen from "../app/hydrometer";
+import IbuScreen from "../app/ibu";
 import HomeScreen from "../app/index";
 import RefractometerScreen from "../app/refractometer";
 import RootLayout from "../app/_layout";
@@ -75,5 +76,18 @@ describe("navegação", () => {
 
     expect(screen).toHavePathname("/refractometer");
     expect(screen.getByText(t("refractometer.hint"))).toBeTruthy();
+  });
+
+  it("vai do Início para o IBU", async () => {
+    await renderRouter({
+      _layout: RootLayout,
+      index: HomeScreen,
+      ibu: IbuScreen,
+    });
+
+    await fireEvent.press(screen.getByText(t("ibu.title")));
+
+    expect(screen).toHavePathname("/ibu");
+    expect(screen.getByText(t("ibu.hint"))).toBeTruthy();
   });
 });

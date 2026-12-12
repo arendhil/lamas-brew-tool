@@ -22,6 +22,8 @@ export const ptBR = {
   "quantity.gravity": "Densidade",
   "quantity.brix": "Brix",
   "quantity.factor": "Fator",
+  "quantity.percent": "Porcentagem",
+  "quantity.time": "Tempo",
   "number.invalid": "Número inválido",
   "number.negative": "Não pode ser negativo",
   "number.belowAbsoluteZero": "Abaixo do zero absoluto",
@@ -75,6 +77,28 @@ export const ptBR = {
   "refractometer.fg": "FG estimada",
   "refractometer.fgBrixAboveOg":
     "O Brix final não pode ser maior que o original.",
+  "ibu.title": "IBU",
+  "ibu.hint":
+    "Calcula o amargor (IBU) pela fórmula de Tinseth, somando todos os lúpulos.",
+  "ibu.volume": "Volume final",
+  "ibu.gravity": "OG",
+  "ibu.gravityHint":
+    "Tinseth usa a densidade do mosto na fervura; a OG é a aproximação usual.",
+  "ibu.hopTitle": "Lúpulo {number}",
+  "ibu.hopField": "{field} (lúpulo {number})",
+  "ibu.hopMass": "Peso",
+  "ibu.hopAlpha": "Alfa-ácido",
+  "ibu.hopMinutes": "Tempo de fervura",
+  "ibu.formLabel": "{form} (lúpulo {number})",
+  "ibu.form.pellet": "Pellet",
+  "ibu.form.whole": "Flor",
+  "ibu.hopIbu": "IBU do lúpulo {number}",
+  "ibu.remove": "Remover",
+  "ibu.removeHop": "Remover lúpulo {number}",
+  "ibu.addHop": "Adicionar lúpulo",
+  "ibu.total": "IBU total",
+  "ibu.incomplete":
+    "O total aparece quando o volume, a OG e todos os lúpulos estão completos.",
   "refractometer.outOfRange":
     "Combinação fora da faixa das fórmulas (FG estimada abaixo de 0,980).",
 } as const;

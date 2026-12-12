@@ -30,6 +30,7 @@ export default function RootLayout() {
           name="refractometer"
           options={{ title: t("refractometer.title") }}
         />
+        <Stack.Screen name="ibu" options={{ title: t("ibu.title") }} />
       </Stack>
     </>
   );

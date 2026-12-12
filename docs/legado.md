@@ -108,20 +108,28 @@ No app novo (tarefa 0010): não existe; a tela "Refratômetro" (item 3) mostra a
   - linhas 0–20: tempo de 0 a 60 min, de 3 em 3 min;
   - linhas 21–24: **70, 80, 90 e 120 min** (conferido contra a fórmula).
 
+No app novo (tarefa 0011): a utilização é calculada pela fórmula de Tinseth (a tabela do legado bate com ela
+em todas as células, até 0,0005), então não há colunas nem linhas (B1–B4). Tempo 0 dá 0 IBU e a fervura vai
+até 240 min. Cada lúpulo escolhe pellet (padrão, +10 %, convenção atribuída a Garetz) ou flor (igual ao
+legado). Até 20 lúpulos; mudar o volume ou a OG recalcula todos (B11). Cada lúpulo e o total aparecem com 1
+casa; o total é a soma sem arredondar, então pode diferir em 0,1 da soma dos valores exibidos. Só Tinseth:
+Rager ficou no backlog (sem fonte primária).
+
 ## Bugs e problemas conhecidos
 
 | # | Onde | Problema | Ação no app novo |
 |---|---|---|---|
-| B1 | IBU | O índice da linha é `floor(tempo/3)`, mas as linhas 21–24 representam 70/80/90/120 min. Com 63 min o app usa o valor de 70 min, e de 75 min em diante o índice sai da tabela e o resultado vira `NaN`. | Calcular Tinseth direto pela fórmula, sem tabela |
-| B2 | IBU | O limite de OG manda para o índice 11, que não existe (`NaN` para OG ≥ 1,140). O aviso de log fala em limites de 120 min e 1,110, que não batem com a tabela. | Idem B1 |
-| B3 | IBU | Com tempo vazio ou 0 o app usa a linha 1 (3 min) em vez de 0. | Tempo 0 dá IBU 0 |
-| B4 | IBU | `floor((OG − 1,030) / 0,01)` sofre com ponto flutuante: 1,040 pode cair na coluna de 1,030. | Idem B1 |
+| B1 | IBU | O índice da linha é `floor(tempo/3)`, mas as linhas 21–24 representam 70/80/90/120 min. Com 63 min o app usa o valor de 70 min, e de 75 min em diante o índice sai da tabela e o resultado vira `NaN`. | Resolvido na tarefa 0011: Tinseth pela fórmula, sem tabela |
+| B2 | IBU | O limite de OG manda para o índice 11, que não existe (`NaN` para OG ≥ 1,140). O aviso de log fala em limites de 120 min e 1,110, que não batem com a tabela. | Resolvido na tarefa 0011 (idem B1) |
+| B3 | IBU | Com tempo vazio ou 0 o app usa a linha 1 (3 min) em vez de 0. | Resolvido na tarefa 0011: tempo 0 dá IBU 0 |
+| B4 | IBU | `floor((OG − 1,030) / 0,01)` sofre com ponto flutuante: 1,040 pode cair na coluna de 1,030. | Resolvido na tarefa 0011 (idem B1) |
 | B5 | Correção de temperatura | A tabela salta de 26,3 (80 °C) para 27,6 (81 °C), passo bem maior que os vizinhos. Provavelmente falta um valor, o que desloca as últimas 6 temperaturas. ❓ | Resolvido na tarefa 0007: trocada pela fórmula polinomial (razão, a mesma do Brewfather). A tabela é a oficial do cliente; ela soma a mesma correção a qualquer leitura (equivale à correção da água), então fica abaixo do Brewfather em mosto denso e quente (1,100 a 60 °C: 1,9 ponto). A fórmula foi validada contra a tabela, com leitura 1,000, entre 1 e 60 °C (0,1 ponto até 40 °C, 0,2 até 50 °C, 0,4 até 60 °C); acima disso a tabela diverge (até 0,94 ponto a 80 °C) e o salto 80→81 °C não é reproduzido |
 | B6 | `convertToFloat` | Números negativos entre −1 e 0 perdem o sinal ("-0,5" vira 0,5). Usa variáveis globais. | Parser de número com locale, com testes |
 | B7 | Refratômetro | OG estimada com aproximação linear e sem WCF. | Resolvido na tarefa 0010: Brix → SG do Brewfather, FG por Novotný ou Terrill e WCF configurável (padrão 1,04) |
 | B8 | Inoculação | Tela incompleta e fora do menu. | Reescrever (ver escopo) |
 | B9 | Analytics | Universal Analytics foi desativado. | Decidir se haverá analytics (com consentimento) |
 | B10 | Repositório | `lamas.keystore` e `pass.txt` estão versionados no git do legado. | Gerar uma chave nova pelo EAS; não reaproveitar |
+| B11 | IBU | Mudar o volume ou a OG não recalcula os lúpulos já digitados; só a edição de um lúpulo recalcula aquele lúpulo. | Resolvido na tarefa 0011: qualquer mudança recalcula todos |
 
 ## Conteúdo institucional (tela "Lojas")
 

@@ -95,6 +95,22 @@ export const QUANTITIES = {
       x: { symbol: "×", factor: 1 },
     },
   },
+  // Porcentagem, ex.: o alfa-ácido do lúpulo (tarefa 0011).
+  percent: {
+    base: "pct",
+    minBase: 0,
+    units: {
+      pct: { symbol: "%", factor: 1 },
+    },
+  },
+  // Duração, ex.: o tempo de fervura (tarefa 0011). Unidade base em minutos.
+  time: {
+    base: "min",
+    minBase: 0,
+    units: {
+      min: { symbol: "min", factor: 1 },
+    },
+  },
 } as const satisfies Readonly<Record<string, QuantityDef>>;
 
 export type Quantity = keyof typeof QUANTITIES;

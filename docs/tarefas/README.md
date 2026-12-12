@@ -12,3 +12,4 @@ O status de cada tarefa fica no cabeçalho do próprio arquivo. Modelo: [`../mod
 - [0008 — README: testar no celular com o Expo Go](0008-readme-expo-go.md)
 - [0009 — ABV por densímetro](0009-abv-densimetro.md)
 - [0010 — Refratômetro com WCF](0010-refratometro-wcf.md)
+- [0011 — IBU](0011-ibu.md)

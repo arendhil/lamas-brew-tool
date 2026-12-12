@@ -12,6 +12,8 @@ describe("brewing", () => {
       gravity: "SG",
       brix: "°Bx",
       factor: "×",
+      percent: "%",
+      time: "min",
     });
   });
 });

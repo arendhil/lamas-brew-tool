@@ -157,3 +157,15 @@ describe("brix e factor", () => {
     expect(validate("factor", 1.2, "x", { min: 1, max: 1.1 })).toBe("aboveMax");
   });
 });
+
+describe("percent e time", () => {
+  it("têm uma unidade só e mínimo 0", () => {
+    expect(unitsOf("percent")).toEqual(["pct"]);
+    expect(baseUnit("percent")).toBe("pct");
+    expect(validate("percent", -1, "pct")).toBe("belowMin");
+    expect(unitsOf("time")).toEqual(["min"]);
+    expect(baseUnit("time")).toBe("min");
+    expect(validate("time", -1, "min")).toBe("belowMin");
+    expect(validate("time", 241, "min", { min: 0, max: 240 })).toBe("aboveMax");
+  });
+});

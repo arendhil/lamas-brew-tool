@@ -30,7 +30,7 @@ Fatias da Fase 1 (decididas em 2026-12-10, tarefa 0006), nesta ordem:
 2. Correção de temperatura do densímetro (B5), com o campo com escolha de unidade — feita (0007).
 3. ABV por densímetro — feita (0009).
 4. Refratômetro com WCF, absorvendo a tela "correção de álcool" — feita (0010).
-5. IBU (Tinseth pela fórmula, com vários lúpulos).
+5. IBU (Tinseth pela fórmula, com vários lúpulos) — feita (0011).
 6. Carbonatação.
 7. Inoculação de fermento.
 
