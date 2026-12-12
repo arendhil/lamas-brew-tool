@@ -20,6 +20,8 @@ export const ptBR = {
   "quantity.pressure": "Pressão",
   "quantity.color": "Cor",
   "quantity.gravity": "Densidade",
+  "quantity.brix": "Brix",
+  "quantity.factor": "Fator",
   "number.invalid": "Número inválido",
   "number.negative": "Não pode ser negativo",
   "number.belowAbsoluteZero": "Abaixo do zero absoluto",
@@ -52,4 +54,27 @@ export const ptBR = {
   "abv.fgCorrected": "FG corrigida",
   "abv.result": "ABV",
   "abv.fgAboveOg": "A FG não pode ser maior que a OG.",
+  "refractometer.title": "Refratômetro",
+  "refractometer.hint":
+    "Com só a OG, mostra a densidade do mosto. Com a leitura final em Brix, estima a FG e o ABV da cerveja fermentando.",
+  "refractometer.ogSource": "OG lida no",
+  "refractometer.ogSourceLabel": "OG lida no {source}",
+  "refractometer.ogSource.brix": "Refratômetro (°Bx)",
+  "refractometer.ogSource.sg": "Densímetro (SG)",
+  "refractometer.ogBrix": "OG em Brix",
+  "refractometer.ogSg": "OG em SG",
+  "refractometer.fgBrix": "Leitura final em Brix",
+  "refractometer.wcf": "Fator de correção (WCF)",
+  "refractometer.wcfHint":
+    "O WCF depende do refratômetro. Ele corrige só as leituras em Brix, nunca a OG do densímetro.",
+  "refractometer.formula": "Fórmula da FG",
+  "refractometer.formulaLabel": "Fórmula da FG {formula}",
+  "refractometer.formula.novotny": "Novotný",
+  "refractometer.formula.terrill": "Terrill",
+  "refractometer.og": "OG",
+  "refractometer.fg": "FG estimada",
+  "refractometer.fgBrixAboveOg":
+    "O Brix final não pode ser maior que o original.",
+  "refractometer.outOfRange":
+    "Combinação fora da faixa das fórmulas (FG estimada abaixo de 0,980).",
 } as const;

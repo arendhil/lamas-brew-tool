@@ -77,9 +77,19 @@ Entradas: Brix original e Brix final.
 - ABV com a mesma fórmula do item 2. Arredonda para 5 casas.
 - Não usa o fator de correção do mosto (WCF, ≈1,04).
 
+No app novo (tarefa 0010): uma tela só ("Refratômetro") cobre os itens 3 e 4. A OG entra em °Bx (dividida
+pelo WCF, padrão 1,04) ou em SG lida no densímetro (sem WCF); a conversão Brix ↔ SG é a do Brewfather. A FG
+é estimada pela quadrática de Novotný (padrão) ou pela cúbica de Terrill, escolhida na tela, e o ABV usa
+Hall (item 2). Com 12/6 °Bx, o legado dá ABV 5,25 %; o novo dá 5,0 % (Novotný) ou 4,7 % (Terrill), com WCF
+1,04. As fórmulas foram ajustadas para mosto comum: Brix final maior que o original e FG estimada abaixo de
+0,980 mostram erro. Com Brix final igual ao original (nada fermentou), elas estimam uma FG um pouco abaixo
+da OG e um ABV pequeno (10/10 °Bx: 0,1 % em Novotný e 1,4 % em Terrill); é limite das fórmulas.
+
 ### 4. Correção de álcool
 
 É a **mesma conta do item 3**, só que sem mostrar o ABV (Brix → OG/FG). A tela é redundante.
+
+No app novo (tarefa 0010): não existe; a tela "Refratômetro" (item 3) mostra a OG e a FG.
 
 ### 5. Correção de temperatura do densímetro (`densimeterReadingCorrection`)
 
@@ -108,7 +118,7 @@ Entradas: Brix original e Brix final.
 | B4 | IBU | `floor((OG − 1,030) / 0,01)` sofre com ponto flutuante: 1,040 pode cair na coluna de 1,030. | Idem B1 |
 | B5 | Correção de temperatura | A tabela salta de 26,3 (80 °C) para 27,6 (81 °C), passo bem maior que os vizinhos. Provavelmente falta um valor, o que desloca as últimas 6 temperaturas. ❓ | Resolvido na tarefa 0007: trocada pela fórmula polinomial (razão, a mesma do Brewfather). A tabela é a oficial do cliente; ela soma a mesma correção a qualquer leitura (equivale à correção da água), então fica abaixo do Brewfather em mosto denso e quente (1,100 a 60 °C: 1,9 ponto). A fórmula foi validada contra a tabela, com leitura 1,000, entre 1 e 60 °C (0,1 ponto até 40 °C, 0,2 até 50 °C, 0,4 até 60 °C); acima disso a tabela diverge (até 0,94 ponto a 80 °C) e o salto 80→81 °C não é reproduzido |
 | B6 | `convertToFloat` | Números negativos entre −1 e 0 perdem o sinal ("-0,5" vira 0,5). Usa variáveis globais. | Parser de número com locale, com testes |
-| B7 | Refratômetro | OG estimada com aproximação linear e sem WCF. | Fórmula melhor + WCF configurável (padrão 1,04) |
+| B7 | Refratômetro | OG estimada com aproximação linear e sem WCF. | Resolvido na tarefa 0010: Brix → SG do Brewfather, FG por Novotný ou Terrill e WCF configurável (padrão 1,04) |
 | B8 | Inoculação | Tela incompleta e fora do menu. | Reescrever (ver escopo) |
 | B9 | Analytics | Universal Analytics foi desativado. | Decidir se haverá analytics (com consentimento) |
 | B10 | Repositório | `lamas.keystore` e `pass.txt` estão versionados no git do legado. | Gerar uma chave nova pelo EAS; não reaproveitar |

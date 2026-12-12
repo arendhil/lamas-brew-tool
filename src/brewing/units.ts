@@ -79,6 +79,22 @@ export const QUANTITIES = {
       SG: { symbol: "SG", factor: 1 },
     },
   },
+  // Leitura do refratômetro (tarefa 0010). Brix ↔ SG não é afim: a conversão fica em refractometer.ts.
+  brix: {
+    base: "Bx",
+    minBase: 0,
+    units: {
+      Bx: { symbol: "°Bx", factor: 1 },
+    },
+  },
+  // Fator adimensional, ex.: o WCF do refratômetro (tarefa 0010).
+  factor: {
+    base: "x",
+    minBase: 0,
+    units: {
+      x: { symbol: "×", factor: 1 },
+    },
+  },
 } as const satisfies Readonly<Record<string, QuantityDef>>;
 
 export type Quantity = keyof typeof QUANTITIES;

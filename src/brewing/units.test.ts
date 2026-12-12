@@ -145,3 +145,15 @@ describe("gravity", () => {
     );
   });
 });
+
+describe("brix e factor", () => {
+  it("têm uma unidade só e mínimo 0", () => {
+    expect(unitsOf("brix")).toEqual(["Bx"]);
+    expect(baseUnit("brix")).toBe("Bx");
+    expect(validate("brix", -0.1, "Bx")).toBe("belowMin");
+    expect(unitsOf("factor")).toEqual(["x"]);
+    expect(baseUnit("factor")).toBe("x");
+    expect(validate("factor", -0.1, "x")).toBe("belowMin");
+    expect(validate("factor", 1.2, "x", { min: 1, max: 1.1 })).toBe("aboveMax");
+  });
+});

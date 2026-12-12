@@ -10,6 +10,8 @@ describe("brewing", () => {
       pressure: "bar",
       color: "EBC",
       gravity: "SG",
+      brix: "°Bx",
+      factor: "×",
     });
   });
 });

@@ -6,6 +6,7 @@ import AboutScreen from "../app/about";
 import ConverterScreen from "../app/converter";
 import HydrometerScreen from "../app/hydrometer";
 import HomeScreen from "../app/index";
+import RefractometerScreen from "../app/refractometer";
 import RootLayout from "../app/_layout";
 import { t } from "../i18n";
 
@@ -61,5 +62,18 @@ describe("navegação", () => {
 
     expect(screen).toHavePathname("/abv");
     expect(screen.getByText(t("abv.hint"))).toBeTruthy();
+  });
+
+  it("vai do Início para o Refratômetro", async () => {
+    await renderRouter({
+      _layout: RootLayout,
+      index: HomeScreen,
+      refractometer: RefractometerScreen,
+    });
+
+    await fireEvent.press(screen.getByText(t("refractometer.title")));
+
+    expect(screen).toHavePathname("/refractometer");
+    expect(screen.getByText(t("refractometer.hint"))).toBeTruthy();
   });
 });
