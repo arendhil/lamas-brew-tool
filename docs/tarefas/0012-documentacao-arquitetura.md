@@ -195,6 +195,9 @@ Commit: `Tarefa 0012: documentação de arquitetura`.
   é usada no próprio arquivo.
 - 2026-12-13: a conferência dos diagramas no GitHub fica para depois do push (só com pedido do usuário),
   como previsto no plano; o resultado será registrado aqui.
+- 2026-12-13 (depois do push 0c41f28..4f9555a): conferido no GitHub pelo navegador do app. Os 5 diagramas são
+  desenhados sem erro: camadas e navegação em `README.md`, estrutura em `dominio.md`, sequência e troca de
+  unidade em `fluxo-de-um-campo.md`.
 
 ## 7. Fechamento
 - [x] Arquivos tocados (lista) batem com o plano aprovado: 15 arquivos (`git status`, com as 3 páginas de
