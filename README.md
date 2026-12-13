@@ -101,3 +101,5 @@ dependências com `npx expo install <pacote>`, que escolhe a versão compatível
 - [`docs/tarefas/`](docs/tarefas/README.md): uma tarefa por arquivo, com decisões e planos.
 - [`docs/backlog.md`](docs/backlog.md): itens deixados para o futuro.
 - [`docs/legado.md`](docs/legado.md): inventário do app antigo (telas, fórmulas e bugs conhecidos).
+- [`docs/arquitetura/`](docs/arquitetura/README.md): módulos, modelo de domínio e fluxo de um campo, com
+  diagramas. O GitHub desenha os diagramas Mermaid; no VS Code, o preview precisa de uma extensão de Mermaid.

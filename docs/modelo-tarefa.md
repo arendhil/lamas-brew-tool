@@ -28,6 +28,8 @@ Relatório do agente, copiado na íntegra.
 | Ação | Arquivo / comando | Arquivos gerados |
 |---|---|---|
 
+Se o plano cria, move ou apaga módulos em `src/`, liste também as páginas de `docs/arquitetura/` que mudam.
+
 ### Testes automatizados
 - Casos a cobrir.
 - Quando a tarefa portar uma fórmula do legado: valores de referência do app antigo, ou o valor corrigido com a fonte.
@@ -45,7 +47,7 @@ Desvios do plano, bugs encontrados e novas versões do plano, cada um com data e
 - [ ] Arquivos tocados (lista) batem com o plano aprovado
 - [ ] Testes passando (comando e resultado)
 - [ ] Documentação atualizada
-- [ ] Diagramas atualizados, quando houver (`docs/arquitetura/`)
+- [ ] `docs/arquitetura/` atualizada (o teste de arquitetura confere que cada módulo de `src/` é citado)
 - [ ] Erros e revisões registrados
 - [ ] Pendências deixadas para depois registradas em `docs/backlog.md` (ou "nenhuma")
 - [ ] Status "fechada"

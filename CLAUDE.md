@@ -20,6 +20,7 @@ O código antigo está em `C:\repos\clientes\lamas-app` e serve **apenas como re
 - `docs/backlog.md`: itens deixados para o futuro. Só é editado dentro de um plano aprovado (normalmente no
   fechamento); um item do backlog não autoriza nada.
 - `docs/modelo-tarefa.md`: modelo do arquivo de tarefa, com o checklist de fechamento.
+- `docs/arquitetura/`: arquitetura em Markdown + Mermaid (módulos, domínio, fluxo de um campo); um teste confere que todo módulo de `src/` é citado.
 - `.claude/agents/`: revisores `enxugador` e `paranoico` (só leitura).
 - Lógica cervejeira num módulo puro (`src/brewing/`), sem dependência de React/Expo.
 

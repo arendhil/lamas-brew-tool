@@ -10,7 +10,7 @@
 
 Fatias da Fase 0 (o número de cada tarefa é dado quando ela é aberta):
 - feitas: esqueleto Expo (0002); quebras de linha e backlog (0003); navegação (expo-router), i18n (pt-BR)
-  e tema básico (0004);
+  e tema básico (0004); documentação de arquitetura em Markdown + Mermaid (0012);
 - a seguir: EAS (perfis). Depende das decisões em aberto 1 e 3.
 
 Itens deixados para depois: ver `docs/backlog.md`.
