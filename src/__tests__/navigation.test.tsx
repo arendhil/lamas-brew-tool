@@ -9,6 +9,7 @@ import CarbonationScreen from "../app/carbonation";
 import IbuScreen from "../app/ibu";
 import HomeScreen from "../app/index";
 import RefractometerScreen from "../app/refractometer";
+import YeastScreen from "../app/yeast";
 import RootLayout from "../app/_layout";
 import { t } from "../i18n";
 
@@ -103,5 +104,18 @@ describe("navegação", () => {
 
     expect(screen).toHavePathname("/carbonation");
     expect(screen.getByText(t("carbonation.hint"))).toBeTruthy();
+  });
+
+  it("vai do Início para a inoculação", async () => {
+    await renderRouter({
+      _layout: RootLayout,
+      index: HomeScreen,
+      yeast: YeastScreen,
+    });
+
+    await fireEvent.press(screen.getByText(t("yeast.title")));
+
+    expect(screen).toHavePathname("/yeast");
+    expect(screen.getByText(t("yeast.hint"))).toBeTruthy();
   });
 });

@@ -167,6 +167,19 @@ describe("co2", () => {
   });
 });
 
+describe("pitchRate e cells", () => {
+  it("têm uma unidade só", () => {
+    expect(unitsOf("pitchRate")).toEqual(["MmLP"]);
+    expect(baseUnit("pitchRate")).toBe("MmLP");
+    expect(unitsOf("cells")).toEqual(["bn"]);
+    expect(baseUnit("cells")).toBe("bn");
+    expect(validate("cells", -1, "bn")).toBe("belowMin");
+    expect(validate("pitchRate", 3.1, "MmLP", { min: 0.25, max: 3 })).toBe(
+      "aboveMax",
+    );
+  });
+});
+
 describe("percent e time", () => {
   it("têm uma unidade só e mínimo 0", () => {
     expect(unitsOf("percent")).toEqual(["pct"]);

@@ -23,3 +23,7 @@ Quando vira tarefa, a coluna "Tarefa" recebe o link.
 | 2026-12-13 | 0013, paranoico item 7 | Ajuste de altitude na pressão do barril: a fórmula dá a pressão no manômetro ao nível do mar, e em cidades altas a cerveja sai abaixo do alvo. A tela avisa "ao nível do mar". | |
 | 2026-12-13 | 0013, enxugador item 8 | Açúcar por garrafa no priming (dividir os gramas pelo número ou pelo tamanho das garrafas). | |
 | 2026-12-13 | 0013, enxugador item 7 | Componente de resultado: os estilos `hint`, `resultLabel` e `resultValue` estão copiados em abv, hydrometer, refractometer, ibu e carbonation. Extrair um componente pequeno quando a fatia 7 (inoculação) precisar dele. | |
+| 2026-12-14 | 0014 | Cálculo de starter na inoculação (volume do starter para chegar às células). Os modelos de crescimento (C. White, K. Troester) divergem; escolher um com fonte. | |
+| 2026-12-14 | 0014 | Marcas brasileiras de fermento (LevTeck, Bio4 e outras) na lista da inoculação, quando houver contagem publicada pelo fabricante. Até lá, "Outro seco" e "Outro líquido". | |
+| 2026-12-14 | 0014 | Viabilidade do fermento líquido pela data de fabricação. A regra linear de 0,7 % por dia não tem origem confirmada, e a White Labs publica um decaimento mais lento para o PurePitch. | |
+| 2026-12-14 | 0014, enxugador item 5 | Usar `WORT_GRAVITY` (1,001–1,200) como a faixa da OG nas outras calculadoras (IBU, refratômetro), onde fizer sentido. | |

@@ -15,3 +15,4 @@ O status de cada tarefa fica no cabeçalho do próprio arquivo. Modelo: [`../mod
 - [0011 — IBU](0011-ibu.md)
 - [0012 — Documentação de arquitetura (Markdown + Mermaid)](0012-documentacao-arquitetura.md)
 - [0013 — Carbonatação (priming e pressão de CO₂)](0013-carbonatacao.md)
+- [0014 — Inoculação de fermento](0014-inoculacao.md)

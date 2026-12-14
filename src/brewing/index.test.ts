@@ -14,6 +14,8 @@ describe("brewing", () => {
       factor: "×",
       percent: "%",
       co2: "vol",
+      pitchRate: "mi/mL/°P",
+      cells: "bi",
       time: "min",
     });
   });

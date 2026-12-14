@@ -129,7 +129,7 @@ Rager ficou no backlog (sem fonte primária).
 | B5 | Correção de temperatura | A tabela salta de 26,3 (80 °C) para 27,6 (81 °C), passo bem maior que os vizinhos. Provavelmente falta um valor, o que desloca as últimas 6 temperaturas. ❓ | Resolvido na tarefa 0007: trocada pela fórmula polinomial (razão, a mesma do Brewfather). A tabela é a oficial do cliente; ela soma a mesma correção a qualquer leitura (equivale à correção da água), então fica abaixo do Brewfather em mosto denso e quente (1,100 a 60 °C: 1,9 ponto). A fórmula foi validada contra a tabela, com leitura 1,000, entre 1 e 60 °C (0,1 ponto até 40 °C, 0,2 até 50 °C, 0,4 até 60 °C); acima disso a tabela diverge (até 0,94 ponto a 80 °C) e o salto 80→81 °C não é reproduzido |
 | B6 | `convertToFloat` | Números negativos entre −1 e 0 perdem o sinal ("-0,5" vira 0,5). Usa variáveis globais. | Parser de número com locale, com testes |
 | B7 | Refratômetro | OG estimada com aproximação linear e sem WCF. | Resolvido na tarefa 0010: Brix → SG do Brewfather, FG por Novotný ou Terrill e WCF configurável (padrão 1,04) |
-| B8 | Inoculação | Tela incompleta e fora do menu. | Reescrever (ver escopo) |
+| B8 | Inoculação | Tela incompleta e fora do menu. | Resolvido na tarefa 0014: tela nova no menu, com células, pacotes por marca e viabilidade |
 | B9 | Analytics | Universal Analytics foi desativado. | Decidir se haverá analytics (com consentimento) |
 | B10 | Repositório | `lamas.keystore` e `pass.txt` estão versionados no git do legado. | Gerar uma chave nova pelo EAS; não reaproveitar |
 | B11 | IBU | Mudar o volume ou a OG não recalcula os lúpulos já digitados; só a edição de um lúpulo recalcula aquele lúpulo. | Resolvido na tarefa 0011: qualquer mudança recalcula todos |

@@ -35,6 +35,7 @@ export default function RootLayout() {
           name="carbonation"
           options={{ title: t("carbonation.title") }}
         />
+        <Stack.Screen name="yeast" options={{ title: t("yeast.title") }} />
       </Stack>
     </>
   );

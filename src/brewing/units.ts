@@ -111,6 +111,22 @@ export const QUANTITIES = {
       vol: { symbol: "vol", factor: 1 },
     },
   },
+  // Taxa de inoculação em milhões de células por mL e por °P (tarefa 0014).
+  pitchRate: {
+    base: "MmLP",
+    minBase: 0,
+    units: {
+      MmLP: { symbol: "mi/mL/°P", factor: 1 },
+    },
+  },
+  // Contagem de células de fermento, em bilhões (tarefa 0014).
+  cells: {
+    base: "bn",
+    minBase: 0,
+    units: {
+      bn: { symbol: "bi", factor: 1 },
+    },
+  },
   // Duração, ex.: o tempo de fervura (tarefa 0011). Unidade base em minutos.
   time: {
     base: "min",
@@ -139,6 +155,9 @@ export type Range = { readonly min: number; readonly max: number };
 
 /** Volume de uma brassagem, em L: o mesmo limite em todas as calculadoras (tarefa 0013). */
 export const BATCH_VOLUME: Range = { min: 0.1, max: 10_000 };
+
+/** OG do mosto, em SG: acima de 1,000 para o °P ser positivo (tarefa 0014). */
+export const WORT_GRAVITY: Range = { min: 1.001, max: 1.2 };
 
 /** Verdadeiro se `base` está na faixa, com a tolerância de arredondamento nos dois lados. */
 export function inRange(base: number, range: Range): boolean {

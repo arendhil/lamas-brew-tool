@@ -50,6 +50,7 @@ entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
 | `src/app/refractometer.tsx` | refratômetro com WCF | [0010](../tarefas/0010-refratometro-wcf.md) |
 | `src/app/ibu.tsx` | IBU com vários lúpulos | [0011](../tarefas/0011-ibu.md) |
 | `src/app/carbonation.tsx` | carbonatação: açúcar de priming na garrafa ou pressão no barril | [0013](../tarefas/0013-carbonatacao.md) |
+| `src/app/yeast.tsx` | inoculação de fermento: células, gramas ou pacotes e taxa real | [0014](../tarefas/0014-inoculacao.md) |
 
 ### `src/components/`
 | Arquivo | Papel |
@@ -69,6 +70,7 @@ entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
 | `src/brewing/refractometer.ts` | Brix ↔ SG, WCF e FG estimada |
 | `src/brewing/ibu.ts` | utilização de Tinseth e IBU por lúpulo |
 | `src/brewing/carbonation.ts` | CO₂ residual, açúcar de priming e pressão no barril |
+| `src/brewing/yeast.ts` | células necessárias, contagens por marca e pacotes de fermento |
 
 Detalhes, fontes e testes de cada um: [modelo de domínio](dominio.md).
 
@@ -90,6 +92,7 @@ flowchart LR
   index --> refractometer["Refratometro"]
   index --> ibu["IBU"]
   index --> carbonation["Carbonatacao"]
+  index --> yeast["Inoculacao"]
   index --> about["Sobre"]
 ```
 
