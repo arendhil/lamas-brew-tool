@@ -40,7 +40,17 @@ Fatias da Fase 1 (decididas em 2026-12-10, tarefa 0006), nesta ordem:
 - Estimativas da receita: OG, FG, ABV, IBU, cor (SRM/EBC) e doçura/atenuação.
 - ❓ Estilos BJCP como referência (faixas de OG/IBU/cor).
 
+Fatias (decididas em 2026-12-14, tarefa 0015). O usuário pediu receitas salvas e o modo brassagem com alarme e
+cronômetro antes do PDF; parte da Fase 3 vem para cá:
+1. Modelo da receita, estimativas (OG, FG, ABV, IBU, cor, BU:GU) e banco local (`expo-sqlite`) — feita (0015).
+2. Telas de receita: lista, receita com estimativas e editor (criar, editar, duplicar, excluir) — tarefa 0016.
+3. Modo brassagem: etapas que só começam quando a pessoa confirma ("temperatura atingida", "começou a
+   ferver"), cronômetro pelo relógio, notificações locais agendadas (tocam em segundo plano), som contínuo até
+   "feito" com o app aberto e tela ligada com a concordância da pessoa — tarefa 0017.
+
 ## Fase 3 — Modo brassagem
+O cronômetro, os alarmes e a tela ligada entram na fatia 3 da Fase 2 (tarefa 0017). Fica aqui o registro por
+lote.
 - Linha do tempo da receita (rampas de mostura, fervura, adições de lúpulo).
 - Timers com notificações locais, que funcionam com o app em segundo plano.
 - Registro de medições reais (OG/FG medidas, observações) por lote.

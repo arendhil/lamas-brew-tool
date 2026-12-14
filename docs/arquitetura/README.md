@@ -20,6 +20,7 @@ flowchart TD
   brewing["src/brewing: logica cervejeira pura"]
   i18n["src/i18n: textos e numeros, puro"]
   theme["src/theme.ts: cores e espacamentos"]
+  storage["src/storage: banco local (expo-sqlite)"]
   app --> components
   app --> brewing
   app --> i18n
@@ -27,11 +28,16 @@ flowchart TD
   components --> brewing
   components --> i18n
   components --> theme
+  storage --> brewing
 ```
 
 **Regra de pureza:** `src/brewing/` e `src/i18n/` não importam React, React Native, Expo, `@/` nem `..`. Assim,
 a lógica e os textos podem ser testados em Node e reaproveitados nas fases seguintes. A regra está no
 `eslint.config.js` e roda no `npm run lint` (tarefa 0002).
+
+`src/storage/` não é puro: importa o `expo-sqlite` (só em `src/storage/expo-database.ts`) e usa `@/brewing` para
+validar e ler as receitas. A regra de pureza não se aplica a ele (tarefa 0015). As telas passam a usá-lo na
+tarefa 0016.
 
 Unidades: tudo é guardado na unidade base métrica de cada grandeza (L, kg, °C, SG…). A conversão acontece só na
 entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
@@ -71,8 +77,20 @@ entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
 | `src/brewing/ibu.ts` | utilização de Tinseth e IBU por lúpulo |
 | `src/brewing/carbonation.ts` | CO₂ residual, açúcar de priming e pressão no barril |
 | `src/brewing/yeast.ts` | células necessárias, contagens por marca e pacotes de fermento |
+| `src/brewing/recipe.ts` | modelo da receita, validação, leitura do JSON salvo, cópia e estimativas (OG, FG, ABV, IBU, cor, BU:GU) |
 
 Detalhes, fontes e testes de cada um: [modelo de domínio](dominio.md).
+
+### `src/storage/` (banco local, [0015](../tarefas/0015-receitas.md))
+| Arquivo | Papel |
+|---|---|
+| `src/storage/database.ts` | interface `Database` (só parâmetros posicionais), `MIGRATIONS` e `migrate` numa transação exclusiva |
+| `src/storage/expo-database.ts` | `openDatabase`: a interface sobre o `expo-sqlite` (arquivo `recipes.db`); não roda no Jest |
+| `src/storage/recipes.ts` | `createRecipeStore` (listar, ler, criar, atualizar, excluir), `parseRecipeId` e os erros `RecipeNotFoundError` e `InvalidRecipeError` |
+
+Tabela `recipes(id, updated_at, data)`: a receita inteira em JSON, com a versão do formato; `updated_at` em
+epoch ms (UTC). Nos testes (`src/storage/recipes.test.ts`), a mesma interface roda sobre o `node:sqlite` em
+memória, com o adaptador dentro do arquivo de teste para nunca entrar no bundle.
 
 ### `src/i18n/` (puro) e tema
 | Arquivo | Papel |
