@@ -73,5 +73,6 @@ describe("conversor de unidades", () => {
     expect(screen.queryByText(t("quantity.factor"))).toBeNull();
     expect(screen.queryByText(t("quantity.percent"))).toBeNull();
     expect(screen.queryByText(t("quantity.time"))).toBeNull();
+    expect(screen.queryByText(t("quantity.co2"))).toBeNull();
   });
 });

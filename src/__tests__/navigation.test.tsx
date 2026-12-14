@@ -5,6 +5,7 @@ import AbvScreen from "../app/abv";
 import AboutScreen from "../app/about";
 import ConverterScreen from "../app/converter";
 import HydrometerScreen from "../app/hydrometer";
+import CarbonationScreen from "../app/carbonation";
 import IbuScreen from "../app/ibu";
 import HomeScreen from "../app/index";
 import RefractometerScreen from "../app/refractometer";
@@ -89,5 +90,18 @@ describe("navegação", () => {
 
     expect(screen).toHavePathname("/ibu");
     expect(screen.getByText(t("ibu.hint"))).toBeTruthy();
+  });
+
+  it("vai do Início para a carbonatação", async () => {
+    await renderRouter({
+      _layout: RootLayout,
+      index: HomeScreen,
+      carbonation: CarbonationScreen,
+    });
+
+    await fireEvent.press(screen.getByText(t("carbonation.title")));
+
+    expect(screen).toHavePathname("/carbonation");
+    expect(screen.getByText(t("carbonation.hint"))).toBeTruthy();
   });
 });

@@ -13,6 +13,7 @@ describe("brewing", () => {
       brix: "°Bx",
       factor: "×",
       percent: "%",
+      co2: "vol",
       time: "min",
     });
   });

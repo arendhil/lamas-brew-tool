@@ -24,6 +24,7 @@ export const ptBR = {
   "quantity.factor": "Fator",
   "quantity.percent": "Porcentagem",
   "quantity.time": "Tempo",
+  "quantity.co2": "Carbonatação",
   "number.invalid": "Número inválido",
   "number.negative": "Não pode ser negativo",
   "number.belowAbsoluteZero": "Abaixo do zero absoluto",
@@ -101,4 +102,43 @@ export const ptBR = {
     "O total aparece quando o volume, a OG e todos os lúpulos estão completos.",
   "refractometer.outOfRange":
     "Combinação fora da faixa das fórmulas (FG estimada abaixo de 0,980).",
+  "carbonation.title": "Carbonatação",
+  "carbonation.hint":
+    "Calcula o açúcar para carbonatar na garrafa ou a pressão de CO₂ para carbonatar no barril.",
+  "carbonation.mode": "Onde carbonatar",
+  "carbonation.modeLabel": "Carbonatar: {mode}",
+  "carbonation.mode.bottle": "Garrafa (priming)",
+  "carbonation.mode.keg": "Barril (pressão)",
+  "carbonation.target": "Carbonatação desejada",
+  "carbonation.styles":
+    "Volumes de CO₂ típicos: ales britânicas 1,5–2,2; ales belgas 2,0–4,5; ales americanas 2,2–3,0; lagers europeias 2,4–2,6; lagers americanas 2,5–2,8; weizens alemãs 2,8–5,1.",
+  "carbonation.volume": "Volume de cerveja",
+  "carbonation.primingTemperature":
+    "Temperatura mais alta depois da fermentação",
+  "carbonation.primingTemperatureHint":
+    "A maior temperatura que a cerveja atingiu depois do fim da fermentação: esfriar depois não dissolve mais CO₂.",
+  "carbonation.sugar": "Açúcar de priming",
+  "carbonation.sugarLabel": "Açúcar: {sugar}",
+  "carbonation.sugar.sucrose": "Açúcar comum",
+  "carbonation.sugar.dextrose": "Dextrose (monoidratada)",
+  "carbonation.sugar.dme": "Extrato seco (DME)",
+  "carbonation.sugar.honey": "Mel",
+  "carbonation.stableGravity":
+    "Faça o priming só com a densidade estável, com a fermentação terminada.",
+  "carbonation.estimated":
+    "Valor estimado: o rendimento do DME e do mel varia com o produto.",
+  "carbonation.highTarget":
+    "Garrafas comuns aguentam uns 3 volumes de CO₂. Acima disso, use garrafas reforçadas.",
+  "carbonation.noSugar":
+    "A cerveja já tem esse CO₂ dissolvido: não precisa de açúcar.",
+  "carbonation.residual": "CO₂ que já está na cerveja",
+  "carbonation.sugarResult": "Açúcar",
+  "carbonation.kegTemperature": "Temperatura do barril",
+  "carbonation.seaLevel":
+    "Pressão no manômetro, ao nível do mar. Em altitude, a leitura precisa de ajuste.",
+  "carbonation.highPressure":
+    "Pressão alta: confira o limite do barril, do regulador e das conexões.",
+  "carbonation.noPressure": "Não precisa de pressão extra a essa temperatura.",
+  "carbonation.pressureResult": "Pressão",
+  "carbonation.pressurePsi": "Pressão em psi",
 } as const;

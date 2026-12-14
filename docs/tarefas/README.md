@@ -14,3 +14,4 @@ O status de cada tarefa fica no cabeçalho do próprio arquivo. Modelo: [`../mod
 - [0010 — Refratômetro com WCF](0010-refratometro-wcf.md)
 - [0011 — IBU](0011-ibu.md)
 - [0012 — Documentação de arquitetura (Markdown + Mermaid)](0012-documentacao-arquitetura.md)
+- [0013 — Carbonatação (priming e pressão de CO₂)](0013-carbonatacao.md)

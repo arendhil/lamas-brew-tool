@@ -103,6 +103,14 @@ export const QUANTITIES = {
       pct: { symbol: "%", factor: 1 },
     },
   },
+  // Carbonatação em volumes de CO₂ (tarefa 0013).
+  co2: {
+    base: "vol",
+    minBase: 0,
+    units: {
+      vol: { symbol: "vol", factor: 1 },
+    },
+  },
   // Duração, ex.: o tempo de fervura (tarefa 0011). Unidade base em minutos.
   time: {
     base: "min",
@@ -128,6 +136,9 @@ export const LIMIT_TOLERANCE = 1e-9;
 
 /** Faixa aceita, na unidade base da grandeza. */
 export type Range = { readonly min: number; readonly max: number };
+
+/** Volume de uma brassagem, em L: o mesmo limite em todas as calculadoras (tarefa 0013). */
+export const BATCH_VOLUME: Range = { min: 0.1, max: 10_000 };
 
 /** Verdadeiro se `base` está na faixa, com a tolerância de arredondamento nos dois lados. */
 export function inRange(base: number, range: Range): boolean {

@@ -158,6 +158,15 @@ describe("brix e factor", () => {
   });
 });
 
+describe("co2", () => {
+  it("tem uma unidade só, em volumes", () => {
+    expect(unitsOf("co2")).toEqual(["vol"]);
+    expect(baseUnit("co2")).toBe("vol");
+    expect(validate("co2", -0.1, "vol")).toBe("belowMin");
+    expect(validate("co2", 4.1, "vol", { min: 1.8, max: 4 })).toBe("aboveMax");
+  });
+});
+
 describe("percent e time", () => {
   it("têm uma unidade só e mínimo 0", () => {
     expect(unitsOf("percent")).toEqual(["pct"]);

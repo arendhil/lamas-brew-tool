@@ -38,6 +38,9 @@ Telas que existem no código mas não aparecem no menu:
 - `webaddress.html` — versão antiga da tela "Loja virtual".
 
 Existe nos wireframes (`docs/wireframe/1.2.5.Carbonatacao.jpg`) mas não foi implementado: **carbonatação**.
+O wireframe tem volume, temperatura, carbonatação desejada e o açúcar de priming, com o resultado em g. No
+app novo (tarefa 0013) ela foi feita sem paridade (não há fórmula no legado): priming na garrafa (açúcar
+comum, dextrose monoidratada, DME e mel) e pressão de CO₂ no barril, com as fontes citadas na tarefa.
 
 ## Funcionalidades e fórmulas
 

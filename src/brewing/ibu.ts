@@ -11,7 +11,7 @@
 //
 // Fator do formato: pellet rende 10 % a mais que flor. É uma convenção (atribuída a Mark Garetz), sem fonte
 // primária; Tinseth não testou pellets. Aplicado em qualquer tempo de fervura (decisão do usuário, 0011).
-import { type Range } from "./units";
+import { BATCH_VOLUME, type Range } from "./units";
 
 export const HOP_FORMS = ["pellet", "whole"] as const;
 export type HopForm = (typeof HOP_FORMS)[number];
@@ -29,7 +29,7 @@ export const IBU_LIMITS: {
   readonly minutes: Range;
   readonly maxHops: number;
 } = {
-  volume: { min: 0.1, max: 10_000 },
+  volume: BATCH_VOLUME,
   mass: { min: 0, max: 10 },
   alpha: { min: 0, max: 100 },
   minutes: { min: 0, max: 240 },
