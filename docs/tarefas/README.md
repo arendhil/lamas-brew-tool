@@ -17,3 +17,4 @@ O status de cada tarefa fica no cabeçalho do próprio arquivo. Modelo: [`../mod
 - [0013 — Carbonatação (priming e pressão de CO₂)](0013-carbonatacao.md)
 - [0014 — Inoculação de fermento](0014-inoculacao.md)
 - [0015 — Receitas salvas no aparelho](0015-receitas.md)
+- [0016 — Telas de receita](0016-telas-de-receita.md)

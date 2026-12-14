@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 import {
   HOP_FORMS,
@@ -12,6 +12,7 @@ import { t } from "@/i18n";
 import { formatDecimal } from "@/i18n/number";
 import { colors, spacing } from "@/theme";
 
+import { ListItemCard } from "./list-item-card";
 import { OptionButtons } from "./option-buttons";
 import { QuantityField, useQuantityField } from "./quantity-field";
 
@@ -87,20 +88,12 @@ export function HopRow({
   const ibuLabel = t("ibu.hopIbu", { number });
 
   return (
-    <View style={styles.hop}>
-      <View style={styles.header}>
-        <Text style={styles.title}>{title}</Text>
-        {canRemove && (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("ibu.removeHop", { number })}
-            onPress={() => onRemove(id)}
-            style={styles.remove}
-          >
-            <Text style={styles.removeText}>{t("ibu.remove")}</Text>
-          </Pressable>
-        )}
-      </View>
+    <ListItemCard
+      title={title}
+      removeText={t("ibu.remove")}
+      removeLabel={t("ibu.removeHop", { number })}
+      onRemove={canRemove ? () => onRemove(id) : undefined}
+    >
       <QuantityField {...mass.fieldProps} />
       <QuantityField {...alpha.fieldProps} />
       <QuantityField {...minutes.fieldProps} />
@@ -129,39 +122,11 @@ export function HopRow({
           {ibu === undefined ? "—" : formatDecimal(ibu, IBU_DECIMALS)}
         </Text>
       </Text>
-    </View>
+    </ListItemCard>
   );
 }
 
 const styles = StyleSheet.create({
-  hop: {
-    gap: spacing.md,
-    borderWidth: 1,
-    borderColor: colors.text,
-    borderRadius: spacing.sm,
-    padding: spacing.md,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  title: {
-    color: colors.text,
-    fontSize: 18,
-    fontWeight: "bold",
-  },
-  remove: {
-    borderWidth: 1,
-    borderColor: colors.buttonBackground,
-    borderRadius: spacing.sm,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-  },
-  removeText: {
-    color: colors.text,
-    fontSize: 16,
-  },
   row: {
     flexDirection: "row",
     gap: spacing.sm,

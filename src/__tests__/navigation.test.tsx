@@ -11,7 +11,11 @@ import HomeScreen from "../app/index";
 import RefractometerScreen from "../app/refractometer";
 import YeastScreen from "../app/yeast";
 import RootLayout from "../app/_layout";
+import RecipesScreen from "../app/recipes/index";
+import { RecipesStack } from "../components/recipes-stack";
 import { t } from "../i18n";
+import { migrate } from "../storage/database";
+import { nodeDatabase } from "../storage/node-database";
 
 describe("navegação", () => {
   it("vai do Início para o Sobre", async () => {
@@ -117,5 +121,22 @@ describe("navegação", () => {
 
     expect(screen).toHavePathname("/yeast");
     expect(screen.getByText(t("yeast.hint"))).toBeTruthy();
+  });
+
+  it("vai do Início para as Receitas (banco em memória)", async () => {
+    const db = nodeDatabase();
+    await migrate(db);
+    const open = async () => db;
+    await renderRouter({
+      _layout: RootLayout,
+      index: HomeScreen,
+      "recipes/_layout": () => <RecipesStack open={open} />,
+      "recipes/index": RecipesScreen,
+    });
+
+    await fireEvent.press(screen.getByText(t("home.recipes")));
+
+    expect(screen).toHavePathname("/recipes");
+    expect(await screen.findByText(t("recipes.empty"))).toBeTruthy();
   });
 });

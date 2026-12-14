@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 import { t, type MessageKey } from "@/i18n";
 import { colors, spacing } from "@/theme";
 
-/** Menu de calculadoras: cada fatia da Fase 1 acrescenta uma linha. */
+/** Menu de calculadoras: cada fatia da Fase 1 acrescenta uma linha. "Receitas" fica acima (tarefa 0016). */
 const CALCULATORS: readonly { href: string; titleKey: MessageKey }[] = [
   { href: "/converter", titleKey: "converter.title" },
   { href: "/hydrometer", titleKey: "hydrometer.title" },
@@ -23,6 +23,11 @@ export default function HomeScreen() {
     >
       <Text style={styles.title}>{t("app.name")}</Text>
       <Text style={styles.body}>{t("home.subtitle")}</Text>
+      <Link href="/recipes" asChild>
+        <Pressable accessibilityRole="button" style={styles.button}>
+          <Text style={styles.buttonText}>{t("home.recipes")}</Text>
+        </Pressable>
+      </Link>
       <Text style={styles.heading}>{t("home.calculators")}</Text>
       {CALCULATORS.map(({ href, titleKey }) => (
         <Link key={href} href={href} asChild>

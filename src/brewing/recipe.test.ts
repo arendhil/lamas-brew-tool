@@ -12,6 +12,7 @@ import {
   estimateRecipe,
   newRecipe,
   parseRecipe,
+  sameRecipe,
   validateRecipe,
   type Fermentable,
   type Recipe,
@@ -437,5 +438,61 @@ describe("copyRecipe", () => {
     const copy = copyRecipe(recipe({ name: "n".repeat(max) }), " (cópia)");
     expect(copy.name).toHaveLength(max);
     expect(copy.name.endsWith(" (cópia)")).toBe(true);
+  });
+});
+
+describe("sameRecipe", () => {
+  it("receitas iguais, inclusive cópias independentes", () => {
+    const original = recipe();
+    expect(sameRecipe(original, JSON.parse(JSON.stringify(original)))).toBe(
+      true,
+    );
+  });
+
+  it("diferença numérica abaixo da tolerância conta como igual (arredondamento de unidade)", () => {
+    const original = recipe({ batchLiters: 20 });
+    // Diferença relativa de 5e-7: resto de arredondamento, não uma edição.
+    expect(
+      sameRecipe(original, { ...original, batchLiters: 20 * (1 + 5e-7) }),
+    ).toBe(true);
+    expect(sameRecipe(original, { ...original, batchLiters: 20.001 })).toBe(
+      false,
+    );
+  });
+
+  it("número em lista aninhada, texto e tamanho de lista contam", () => {
+    const original = recipe();
+    const [first] = original.fermentables;
+    if (first === undefined) throw new Error("receita sem fermentável");
+    expect(
+      sameRecipe(original, {
+        ...original,
+        fermentables: [{ ...first, massKg: first.massKg + 0.1 }],
+      }),
+    ).toBe(false);
+    expect(sameRecipe(original, { ...original, notes: "x" })).toBe(false);
+    expect(
+      sameRecipe(original, {
+        ...original,
+        fermentables: [...original.fermentables, first],
+      }),
+    ).toBe(false);
+  });
+
+  it("campo opcional presente num lado só conta como diferença", () => {
+    const base = newRecipe();
+    const hop = {
+      name: "Saaz",
+      massKg: 0.03,
+      alphaPct: 3.5,
+      form: "pellet" as const,
+      timing: { stage: "boil" as const, minute: 60 },
+    };
+    expect(
+      sameRecipe(
+        { ...base, hops: [hop] },
+        { ...base, hops: [{ ...hop, timing: { stage: "boil" } }] },
+      ),
+    ).toBe(false);
   });
 });

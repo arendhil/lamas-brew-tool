@@ -43,7 +43,7 @@ Fatias da Fase 1 (decididas em 2026-12-10, tarefa 0006), nesta ordem:
 Fatias (decididas em 2026-12-14, tarefa 0015). O usuário pediu receitas salvas e o modo brassagem com alarme e
 cronômetro antes do PDF; parte da Fase 3 vem para cá:
 1. Modelo da receita, estimativas (OG, FG, ABV, IBU, cor, BU:GU) e banco local (`expo-sqlite`) — feita (0015).
-2. Telas de receita: lista, receita com estimativas e editor (criar, editar, duplicar, excluir) — tarefa 0016.
+2. Telas de receita: lista, receita com estimativas e editor (criar, editar, duplicar, excluir) — feita (0016).
 3. Modo brassagem: etapas que só começam quando a pessoa confirma ("temperatura atingida", "começou a
    ferver"), cronômetro pelo relógio, notificações locais agendadas (tocam em segundo plano), som contínuo até
    "feito" com o app aberto e tela ligada com a concordância da pessoa — tarefa 0017.

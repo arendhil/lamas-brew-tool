@@ -1,9 +1,9 @@
-import { useCallback, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { HYDROMETER_LIMITS, IBU_LIMITS, type Wort } from "@/brewing";
 import { HopRow } from "@/components/hop-row";
 import { QuantityField, useQuantityField } from "@/components/quantity-field";
+import { useItemList } from "@/components/use-item-list";
 import { t } from "@/i18n";
 import { formatDecimal } from "@/i18n/number";
 import { colors, spacing } from "@/theme";
@@ -24,45 +24,15 @@ export default function IbuScreen() {
     decimals: 3,
   });
 
-  // Ids de um contador, nunca o índice: remover um lúpulo do meio não mistura os campos dos outros.
-  const nextId = useRef(1);
-  const [ids, setIds] = useState<readonly number[]>([0]);
-  const [ibus, setIbus] = useState<ReadonlyMap<number, number | undefined>>(
-    new Map(),
-  );
-
-  const onChange = useCallback((id: number, ibu: number | undefined) => {
-    setIbus((current) => {
-      if (current.has(id) && current.get(id) === ibu) return current;
-      return new Map(current).set(id, ibu);
-    });
-  }, []);
-  const onRemove = useCallback((id: number) => {
-    setIds((current) => current.filter((other) => other !== id));
-    setIbus((current) => {
-      const next = new Map(current);
-      next.delete(id);
-      return next;
-    });
-  }, []);
-  const addHop = () => {
-    const id = nextId.current;
-    nextId.current += 1;
-    setIds((current) =>
-      current.length < IBU_LIMITS.maxHops ? [...current, id] : current,
-    );
-  };
+  const hops = useItemList<number>(1, IBU_LIMITS.maxHops);
+  const { ids } = hops;
 
   const wort: Wort | undefined =
     volume.base !== undefined && gravity.base !== undefined
       ? { liters: volume.base, gravity: gravity.base }
       : undefined;
   // Total só com todos os lúpulos completos; a soma é feita sem arredondar.
-  const values = ids.map((id) => ibus.get(id));
-  const complete = values.every((ibu) => ibu !== undefined);
-  const total = complete
-    ? values.reduce<number>((sum, ibu) => sum + (ibu ?? 0), 0)
-    : undefined;
+  const total = hops.values?.reduce((sum, ibu) => sum + ibu, 0);
 
   return (
     <ScrollView
@@ -81,14 +51,14 @@ export default function IbuScreen() {
           number={index + 1}
           wort={wort}
           canRemove={ids.length > 1}
-          onRemove={onRemove}
-          onChange={onChange}
+          onRemove={hops.remove}
+          onChange={hops.onChange}
         />
       ))}
-      {ids.length < IBU_LIMITS.maxHops && (
+      {hops.canAdd && (
         <Pressable
           accessibilityRole="button"
-          onPress={addHop}
+          onPress={hops.add}
           style={styles.add}
         >
           <Text style={styles.addText}>{t("ibu.addHop")}</Text>

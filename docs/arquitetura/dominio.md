@@ -127,7 +127,7 @@ classDiagram
 | `src/brewing/ibu.ts` | `tinsethUtilization`, `hopIbu`, `totalIbu` | `src/brewing/ibu.test.ts` | [0011](../tarefas/0011-ibu.md) |
 | `src/brewing/carbonation.ts` | `residualCo2`, `primingGrams`, `primingSugar`, `kegPressurePsi`, `kegPressure` | `src/brewing/carbonation.test.ts` | [0013](../tarefas/0013-carbonatacao.md) |
 | `src/brewing/yeast.ts` | `cellsNeeded`, `billionsPerPack`, `pitchYeast` | `src/brewing/yeast.test.ts` | [0014](../tarefas/0014-inoculacao.md) |
-| `src/brewing/recipe.ts` | `newRecipe`, `validateRecipe`, `parseRecipe`, `canEdit`, `copyRecipe`, `estimateRecipe` | `src/brewing/recipe.test.ts` | [0015](../tarefas/0015-receitas.md) |
+| `src/brewing/recipe.ts` | `newRecipe`, `validateRecipe`, `parseRecipe`, `canEdit`, `copyRecipe`, `estimateRecipe`, `sameRecipe` (iguais até 1e-6 relativo: mudanças não salvas) | `src/brewing/recipe.test.ts` | [0015](../tarefas/0015-receitas.md), [0016](../tarefas/0016-telas-de-receita.md) |
 
 Regras comuns:
 - As funções lançam `RangeError` só como guarda. As telas validam antes e mostram o erro, sem depender da

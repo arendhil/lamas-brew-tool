@@ -67,3 +67,23 @@ export async function migrate(db: Database): Promise<number> {
   });
   return version;
 }
+
+/**
+ * Abre o banco uma vez só (tarefa 0016): chamadas seguidas, inclusive em paralelo, recebem a mesma
+ * promessa, então `migrate` não roda duas vezes. Se a abertura falhar, a próxima chamada tenta de novo.
+ */
+export function memoizeOpen(
+  open: () => Promise<Database>,
+): () => Promise<Database> {
+  let pending: Promise<Database> | undefined;
+  return () => {
+    if (pending === undefined) {
+      const attempt = open();
+      pending = attempt;
+      attempt.catch(() => {
+        if (pending === attempt) pending = undefined;
+      });
+    }
+    return pending;
+  };
+}

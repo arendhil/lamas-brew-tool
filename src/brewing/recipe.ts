@@ -501,6 +501,45 @@ export function copyRecipe(recipe: Recipe, suffix: string): Recipe {
   return { ...copy, name: (base + suffix).slice(0, max) };
 }
 
+/** Tolerância relativa de `sameRecipe`: absorve só o arredondamento da exibição em outra unidade. */
+const SAME_NUMBER_TOLERANCE = 1e-6;
+
+function sameValue(a: unknown, b: unknown): boolean {
+  if (typeof a === "number" && typeof b === "number") {
+    if (a === b) return true;
+    const scale = Math.max(Math.abs(a), Math.abs(b));
+    return Math.abs(a - b) <= SAME_NUMBER_TOLERANCE * scale;
+  }
+  if (Array.isArray(a) || Array.isArray(b)) {
+    return (
+      Array.isArray(a) &&
+      Array.isArray(b) &&
+      a.length === b.length &&
+      a.every((item, index) => sameValue(item, b[index]))
+    );
+  }
+  if (
+    typeof a === "object" &&
+    a !== null &&
+    typeof b === "object" &&
+    b !== null
+  ) {
+    const fa = a as Fields;
+    const fb = b as Fields;
+    const keys = new Set([...Object.keys(fa), ...Object.keys(fb)]);
+    return [...keys].every((key) => sameValue(fa[key], fb[key]));
+  }
+  return a === b;
+}
+
+/**
+ * As duas receitas são iguais para quem edita (tarefa 0016): textos e listas iguais e números iguais até
+ * a tolerância relativa de 1e-6. Usado para saber se há mudanças não salvas.
+ */
+export function sameRecipe(a: Recipe, b: Recipe): boolean {
+  return sameValue(a, b);
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Estimativas
 

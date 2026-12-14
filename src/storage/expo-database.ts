@@ -3,6 +3,7 @@
 import * as SQLite from "expo-sqlite";
 
 import {
+  memoizeOpen,
   migrate,
   type Database,
   type SqlExecutor,
@@ -28,8 +29,7 @@ function executor(db: SQLite.SQLiteDatabase): SqlExecutor {
   };
 }
 
-/** Abre o banco das receitas e aplica as migrações pendentes. */
-export async function openDatabase(): Promise<Database> {
+async function openAndMigrate(): Promise<Database> {
   const db = await SQLite.openDatabaseAsync(DATABASE_NAME);
   const database: Database = {
     ...executor(db),
@@ -39,3 +39,6 @@ export async function openDatabase(): Promise<Database> {
   await migrate(database);
   return database;
 }
+
+/** Abre o banco das receitas e aplica as migrações pendentes, uma vez só por execução do app (0016). */
+export const openDatabase = memoizeOpen(openAndMigrate);

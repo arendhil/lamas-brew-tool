@@ -36,6 +36,8 @@ export default function RootLayout() {
           options={{ title: t("carbonation.title") }}
         />
         <Stack.Screen name="yeast" options={{ title: t("yeast.title") }} />
+        {/* A pilha de receitas tem cabeçalho próprio (src/app/recipes/_layout.tsx). */}
+        <Stack.Screen name="recipes" options={{ headerShown: false }} />
       </Stack>
     </>
   );

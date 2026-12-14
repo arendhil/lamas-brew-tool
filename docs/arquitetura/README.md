@@ -29,6 +29,8 @@ flowchart TD
   components --> i18n
   components --> theme
   storage --> brewing
+  app --> storage
+  components --> storage
 ```
 
 **Regra de pureza:** `src/brewing/` e `src/i18n/` não importam React, React Native, Expo, `@/` nem `..`. Assim,
@@ -36,8 +38,11 @@ a lógica e os textos podem ser testados em Node e reaproveitados nas fases segu
 `eslint.config.js` e roda no `npm run lint` (tarefa 0002).
 
 `src/storage/` não é puro: importa o `expo-sqlite` (só em `src/storage/expo-database.ts`) e usa `@/brewing` para
-validar e ler as receitas. A regra de pureza não se aplica a ele (tarefa 0015). As telas passam a usá-lo na
-tarefa 0016.
+validar e ler as receitas. A regra de pureza não se aplica a ele (tarefa 0015). Só a pilha de receitas
+(`src/app/recipes/`) abre o banco (tarefa 0016); o menu e as calculadoras não o importam.
+
+**Código só de teste:** `node:*` e `src/storage/node-database.ts` não podem ser importados por nenhum arquivo de
+`src/` fora dos testes (bloco no `eslint.config.js`, antes do de pureza, tarefa 0016).
 
 Unidades: tudo é guardado na unidade base métrica de cada grandeza (L, kg, °C, SG…). A conversão acontece só na
 entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
@@ -47,8 +52,8 @@ entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
 ### `src/app/` (rotas do expo-router; cada arquivo é uma tela)
 | Arquivo | Papel | Tarefa |
 |---|---|---|
-| `src/app/_layout.tsx` | pilha de navegação, títulos e tema do cabeçalho | 0004 |
-| `src/app/index.tsx` | menu de calculadoras (lista `CALCULATORS`) | 0004, 0006 |
+| `src/app/_layout.tsx` | pilha de navegação, títulos e tema do cabeçalho; `recipes` sem cabeçalho (tem o seu) | 0004, 0016 |
+| `src/app/index.tsx` | menu: "Receitas" e as calculadoras (lista `CALCULATORS`) | 0004, 0006, 0016 |
 | `src/app/about.tsx` | Sobre (versão do app) | 0004 |
 | `src/app/converter.tsx` | conversor de unidades | [0006](../tarefas/0006-conversor-de-unidades.md) |
 | `src/app/hydrometer.tsx` | correção de temperatura do densímetro | [0007](../tarefas/0007-correcao-temperatura-densimetro.md) |
@@ -57,6 +62,10 @@ entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
 | `src/app/ibu.tsx` | IBU com vários lúpulos | [0011](../tarefas/0011-ibu.md) |
 | `src/app/carbonation.tsx` | carbonatação: açúcar de priming na garrafa ou pressão no barril | [0013](../tarefas/0013-carbonatacao.md) |
 | `src/app/yeast.tsx` | inoculação de fermento: células, gramas ou pacotes e taxa real | [0014](../tarefas/0014-inoculacao.md) |
+| `src/app/recipes/_layout.tsx` | pilha de receitas: `RecipesStack` com o `openDatabase` do aparelho | [0016](../tarefas/0016-telas-de-receita.md) |
+| `src/app/recipes/index.tsx` | lista de receitas (recarrega ao voltar), com os avisos de danificada e de versão mais nova | [0016](../tarefas/0016-telas-de-receita.md) |
+| `src/app/recipes/[id].tsx` | receita só leitura, com estimativas; Editar, Duplicar e Excluir (com confirmação) | [0016](../tarefas/0016-telas-de-receita.md) |
+| `src/app/recipes/edit.tsx` | editor: sem `id` cria; com `id` só edita receita existente e editável; estimativas fixas no topo | [0016](../tarefas/0016-telas-de-receita.md) |
 
 ### `src/components/`
 | Arquivo | Papel |
@@ -65,6 +74,16 @@ entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
 | `src/components/quantity-input.ts` | leitura e formatação de um campo de grandeza: `readQuantity`, `formatInUnit`, `keyboardFor`, `errorMessage` |
 | `src/components/option-buttons.tsx` | grupo de botões com uma opção marcada (unidades, fórmulas, formatos) |
 | `src/components/hop-row.tsx` | um lúpulo da tela de IBU, com os próprios campos; devolve o IBU ao pai |
+| `src/components/use-item-list.ts` | hook `useItemList`: ids das linhas, adicionar, remover e os valores (undefined se uma linha está incompleta); IBU e editor de receita |
+| `src/components/list-item-card.tsx` | cartão de uma linha de lista: título numerado e "remover" |
+| `src/components/text-field.tsx` | campo de texto com rótulo, limite de caracteres e erro |
+| `src/components/timing-field.tsx` | hook `useTimingField` e `TimingField`: etapa da adição, minuto da fervura (até o tempo de fervura) ou dia da fermentação |
+| `src/components/fermentable-row.tsx` | um fermentável do editor; o % de extrato segue a sugestão do tipo enquanto não for digitado outro |
+| `src/components/recipe-hop-row.tsx` | um lúpulo do editor de receita |
+| `src/components/other-row.tsx` | outro ingrediente do editor (quantidade em texto livre) |
+| `src/components/mash-step-row.tsx` | uma rampa de mostura do editor |
+| `src/components/recipe-estimates.tsx` | faixa de estimativas (OG, FG, ABV, IBU, cor, BU:GU), no editor e na tela da receita |
+| `src/components/recipes-stack.tsx` | `RecipesStack`: provider do banco, a pilha de receitas e a tela de carregando ou erro (uma só, via `screenLayout`) |
 
 ### `src/brewing/` (puro)
 | Arquivo | Papel |
@@ -81,16 +100,19 @@ entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
 
 Detalhes, fontes e testes de cada um: [modelo de domínio](dominio.md).
 
-### `src/storage/` (banco local, [0015](../tarefas/0015-receitas.md))
+### `src/storage/` (banco local, [0015](../tarefas/0015-receitas.md) e [0016](../tarefas/0016-telas-de-receita.md))
 | Arquivo | Papel |
 |---|---|
-| `src/storage/database.ts` | interface `Database` (só parâmetros posicionais), `MIGRATIONS` e `migrate` numa transação exclusiva |
-| `src/storage/expo-database.ts` | `openDatabase`: a interface sobre o `expo-sqlite` (arquivo `recipes.db`); não roda no Jest |
+| `src/storage/database.ts` | interface `Database` (só parâmetros posicionais), `MIGRATIONS`, `migrate` numa transação exclusiva e `memoizeOpen` (abre uma vez; tenta de novo depois de falha) |
+| `src/storage/expo-database.ts` | `openDatabase`: a interface sobre o `expo-sqlite` (arquivo `recipes.db`), aberta uma vez só; não roda no Jest |
+| `src/storage/node-database.ts` | `nodeDatabase`: a interface sobre o `node:sqlite` em memória, só para testes |
+| `src/storage/recipe-store-context.tsx` | `RecipeStoreProvider` (recebe a função que abre o banco), `useRecipeStoreState` e `useRecipeStore` |
 | `src/storage/recipes.ts` | `createRecipeStore` (listar, ler, criar, atualizar, excluir), `parseRecipeId` e os erros `RecipeNotFoundError` e `InvalidRecipeError` |
 
 Tabela `recipes(id, updated_at, data)`: a receita inteira em JSON, com a versão do formato; `updated_at` em
-epoch ms (UTC). Nos testes (`src/storage/recipes.test.ts`), a mesma interface roda sobre o `node:sqlite` em
-memória, com o adaptador dentro do arquivo de teste para nunca entrar no bundle.
+epoch ms (UTC). Nos testes (`src/storage/recipes.test.ts` e os testes de tela), a mesma interface roda sobre o
+`node:sqlite` em memória (`node-database.ts`). Os testes de tela montam `RecipesStack` com esse banco no lugar
+de `src/app/recipes/_layout.tsx`; o layout raiz testado é o real.
 
 ### `src/i18n/` (puro) e tema
 | Arquivo | Papel |
@@ -98,6 +120,7 @@ memória, com o adaptador dentro do arquivo de teste para nunca entrar no bundle
 | `src/i18n/index.ts` | `t(chave, parâmetros)`: texto da interface |
 | `src/i18n/pt-BR.ts` | os textos em pt-BR |
 | `src/i18n/number.ts` | `parseDecimal` (vírgula ou ponto) e `formatDecimal` (vírgula decimal) |
+| `src/i18n/recipe-text.ts` | textos de partes da receita: `timingText` ("Fervura, 10 min") e `fermentableKindText` (tarefa 0016) |
 | `src/theme.ts` | paleta Lamas, cores por função (com contraste testado) e espaçamentos |
 
 ## Navegação
@@ -112,8 +135,15 @@ flowchart LR
   index --> carbonation["Carbonatacao"]
   index --> yeast["Inoculacao"]
   index --> about["Sobre"]
+  index --> recipes["Receitas: lista"]
+  recipes --> recipe["Receita"]
+  recipes --> edit["Editor (nova)"]
+  recipe --> edit2["Editor (editar)"]
+  recipe --> copy["Copia aberta"]
 ```
 
 Todas as telas ficam numa pilha (`Stack`), com o botão de voltar do cabeçalho. Toda rota pode ser aberta por
-deep link (`scheme` `lamasbrewtool`); por isso nenhuma rota faz ação destrutiva a partir de parâmetros
-(regra registrada no backlog para a Fase 2).
+deep link (`scheme` `lamasbrewtool`); por isso nenhuma rota faz ação destrutiva a partir de parâmetros. Nas
+receitas (tarefa 0016), o `id` só escolhe o que mostrar: duplicar, excluir e salvar dependem de um toque, e o
+editor com `id` inválido, inexistente ou de receita não editável mostra o aviso e nunca entra no modo criar.
+As receitas têm uma pilha própria (`src/app/recipes/_layout.tsx`), dentro da pilha principal.

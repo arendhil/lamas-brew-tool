@@ -15,6 +15,30 @@ module.exports = defineConfig([
   {
     ignores: ["dist/*"],
   },
+  // Nada de node:* nem do adaptador node:sqlite fora dos testes: não podem entrar no bundle (tarefa 0016).
+  // Fica antes do bloco de pureza, que repete node:* no grupo dele (um bloco posterior sobrescreve a regra).
+  {
+    files: ["src/**"],
+    ignores: [
+      "**/*.test.*",
+      "src/__tests__/**",
+      "src/storage/node-database.ts",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["node:*", "**/node-database"],
+              message:
+                "node:* e o node-database.ts são só para testes: não podem entrar no app.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   // Mantenha este bloco por último: um bloco posterior poderia sobrescrever a regra.
   {
     files: ["src/brewing/**", "src/i18n/**"],
@@ -39,6 +63,7 @@ module.exports = defineConfig([
                 "@/**",
                 "../*",
                 "../**",
+                "node:*",
               ],
               message: purityMessage,
             },

@@ -1,6 +1,6 @@
 /** @jest-environment node */
 // O banco de teste é o node:sqlite em memória, atrás da mesma interface `Database` do app. O adaptador fica
-// aqui dentro, para nunca entrar no bundle do app (tarefa 0015).
+// em node-database.ts, que só os testes importam (tarefa 0016).
 import { DatabaseSync } from "node:sqlite";
 
 import { copyRecipe, newRecipe, type Recipe } from "@/brewing";
@@ -8,48 +8,16 @@ import { copyRecipe, newRecipe, type Recipe } from "@/brewing";
 import {
   MIGRATIONS,
   NewerDatabaseError,
+  memoizeOpen,
   migrate,
-  type Database,
-  type SqlExecutor,
-  type SqlValue,
 } from "./database";
+import { nodeDatabase } from "./node-database";
 import {
   InvalidRecipeError,
   RecipeNotFoundError,
   createRecipeStore,
   parseRecipeId,
 } from "./recipes";
-
-function nodeDatabase(sqlite = new DatabaseSync(":memory:")): Database {
-  const executor: SqlExecutor = {
-    async run(sql, params: readonly SqlValue[] = []) {
-      const result = sqlite.prepare(sql).run(...params);
-      return {
-        changes: Number(result.changes),
-        lastInsertId: Number(result.lastInsertRowid),
-      };
-    },
-    async all<T>(sql: string, params: readonly SqlValue[] = []) {
-      return sqlite.prepare(sql).all(...params) as T[];
-    },
-    async first<T>(sql: string, params: readonly SqlValue[] = []) {
-      return sqlite.prepare(sql).get(...params) as T | undefined;
-    },
-  };
-  return {
-    ...executor,
-    async exclusiveTransaction(task) {
-      sqlite.exec("BEGIN EXCLUSIVE");
-      try {
-        await task(executor);
-        sqlite.exec("COMMIT");
-      } catch (error) {
-        sqlite.exec("ROLLBACK");
-        throw error;
-      }
-    },
-  };
-}
 
 function sample(name = "Pilsen da casa"): Recipe {
   return {
@@ -121,6 +89,39 @@ describe("migrate", () => {
     expect(sqlite.prepare("PRAGMA user_version").get()).toEqual({
       user_version: 0,
     });
+  });
+});
+
+describe("memoizeOpen", () => {
+  it("chamadas seguidas, inclusive em paralelo, abrem e migram uma vez só", async () => {
+    let opened = 0;
+    const open = memoizeOpen(async () => {
+      opened += 1;
+      const db = nodeDatabase();
+      await migrate(db);
+      return db;
+    });
+
+    const [a, b] = await Promise.all([open(), open()]);
+    const c = await open();
+
+    expect(opened).toBe(1);
+    expect(b).toBe(a);
+    expect(c).toBe(a);
+  });
+
+  it("depois de uma falha, a próxima chamada tenta de novo", async () => {
+    let attempts = 0;
+    const db = nodeDatabase();
+    const open = memoizeOpen(async () => {
+      attempts += 1;
+      if (attempts === 1) throw new Error("falhou");
+      return db;
+    });
+
+    await expect(open()).rejects.toThrow("falhou");
+    await expect(open()).resolves.toBe(db);
+    expect(attempts).toBe(2);
   });
 });
 
