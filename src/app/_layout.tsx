@@ -1,10 +1,13 @@
 import { Stack } from "expo-router/stack";
 import { StatusBar } from "expo-status-bar";
 
+import { useBrewNotificationTap } from "@/brew/notification-tap";
 import { t } from "@/i18n";
 import { colors } from "@/theme";
 
 export default function RootLayout() {
+  // Toque numa notificação da brassagem abre a tela da brassagem (tarefa 0017).
+  useBrewNotificationTap();
   return (
     <>
       <StatusBar style="light" />

@@ -57,7 +57,7 @@ describe("migrate", () => {
     const version = await db.first<{ user_version: number }>(
       "PRAGMA user_version",
     );
-    expect(version?.user_version).toBe(1);
+    expect(version?.user_version).toBe(2);
     const tables = await db.all<{ name: string }>(
       "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'recipes'",
     );

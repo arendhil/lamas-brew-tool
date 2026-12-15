@@ -2,6 +2,7 @@ import { Stack } from "expo-router/stack";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { BrewAlertsProvider, type BrewAlerts } from "@/brew/brew-alerts";
 import { t } from "@/i18n";
 import type { Database } from "@/storage/database";
 import {
@@ -45,25 +46,33 @@ function StoreGate({ children }: { children: ReactNode }) {
 type RecipesStackProps = {
   /** Abre o banco: `openDatabase` no app, o banco em memória nos testes. */
   open: () => Promise<Database>;
+  /** Avisos do modo brassagem: a implementação Expo no app, o falso nos testes (tarefa 0017). */
+  alerts: BrewAlerts;
 };
 
 /** Pilha das telas de receita (tarefa 0016), com o banco aberto pelo `RecipeStoreProvider`. */
-export function RecipesStack({ open }: RecipesStackProps) {
+export function RecipesStack({ open, alerts }: RecipesStackProps) {
   return (
-    <RecipeStoreProvider open={open}>
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: colors.headerBackground },
-          headerTintColor: colors.headerText,
-          contentStyle: { backgroundColor: colors.background },
-        }}
-        screenLayout={({ children }) => <StoreGate>{children}</StoreGate>}
-      >
-        <Stack.Screen name="index" options={{ title: t("recipes.title") }} />
-        <Stack.Screen name="[id]" options={{ title: t("recipe.title") }} />
-        <Stack.Screen name="edit" options={{ title: t("recipe.editTitle") }} />
-      </Stack>
-    </RecipeStoreProvider>
+    <BrewAlertsProvider alerts={alerts}>
+      <RecipeStoreProvider open={open}>
+        <Stack
+          screenOptions={{
+            headerStyle: { backgroundColor: colors.headerBackground },
+            headerTintColor: colors.headerText,
+            contentStyle: { backgroundColor: colors.background },
+          }}
+          screenLayout={({ children }) => <StoreGate>{children}</StoreGate>}
+        >
+          <Stack.Screen name="index" options={{ title: t("recipes.title") }} />
+          <Stack.Screen name="[id]" options={{ title: t("recipe.title") }} />
+          <Stack.Screen
+            name="edit"
+            options={{ title: t("recipe.editTitle") }}
+          />
+          <Stack.Screen name="brew" options={{ title: t("brew.title") }} />
+        </Stack>
+      </RecipeStoreProvider>
+    </BrewAlertsProvider>
   );
 }
 

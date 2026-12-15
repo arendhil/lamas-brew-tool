@@ -12,6 +12,7 @@ import RefractometerScreen from "../app/refractometer";
 import YeastScreen from "../app/yeast";
 import RootLayout from "../app/_layout";
 import RecipesScreen from "../app/recipes/index";
+import { fakeBrewAlerts } from "../brew/fake-brew-alerts";
 import { RecipesStack } from "../components/recipes-stack";
 import { t } from "../i18n";
 import { migrate } from "../storage/database";
@@ -130,7 +131,9 @@ describe("navegação", () => {
     await renderRouter({
       _layout: RootLayout,
       index: HomeScreen,
-      "recipes/_layout": () => <RecipesStack open={open} />,
+      "recipes/_layout": () => (
+        <RecipesStack open={open} alerts={fakeBrewAlerts()} />
+      ),
       "recipes/index": RecipesScreen,
     });
 

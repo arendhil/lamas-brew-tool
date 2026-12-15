@@ -10,6 +10,7 @@ export * from "./ibu";
 export * from "./carbonation";
 export * from "./yeast";
 export * from "./recipe";
+export * from "./brew-session";
 
 // Unidades internas: sempre métricas. Conversões só na entrada e na exibição.
 // Derivadas da tabela de unidades, que é a única fonte (tarefa 0006).

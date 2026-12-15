@@ -1,6 +1,7 @@
 // Acesso das telas ao banco de receitas (tarefa 0016). O provider recebe a função que abre o banco: no app,
 // `openDatabase` (expo-database.ts); nos testes, o banco em memória. Este arquivo não importa nenhum dos
-// dois, então nada de banco entra nas telas fora da pilha de receitas.
+// dois, então nada de banco entra nas telas fora da pilha de receitas. Desde a tarefa 0017 (plano v2.1), o
+// mesmo banco aberto também dá o store da brassagem ativa.
 import {
   createContext,
   useCallback,
@@ -10,12 +11,17 @@ import {
   type ReactNode,
 } from "react";
 
+import { createActiveBrewStore, type ActiveBrewStore } from "./active-brew";
 import { NewerDatabaseError, type Database } from "./database";
 import { createRecipeStore, type RecipeStore } from "./recipes";
 
 export type RecipeStoreState =
   | { readonly status: "loading" }
-  | { readonly status: "ready"; readonly store: RecipeStore }
+  | {
+      readonly status: "ready";
+      readonly store: RecipeStore;
+      readonly brews: ActiveBrewStore;
+    }
   | { readonly status: "error"; readonly newer: boolean };
 
 type ContextValue = {
@@ -41,7 +47,13 @@ export function RecipeStoreProvider({
     let active = true;
     open().then(
       (db) => {
-        if (active) setState({ status: "ready", store: createRecipeStore(db) });
+        if (active) {
+          setState({
+            status: "ready",
+            store: createRecipeStore(db),
+            brews: createActiveBrewStore(db),
+          });
+        }
       },
       (error: unknown) => {
         if (active) {
@@ -85,4 +97,13 @@ export function useRecipeStore(): RecipeStore {
     throw new Error("useRecipeStore antes de o banco abrir");
   }
   return state.store;
+}
+
+/** O store da brassagem ativa (tarefa 0017), do mesmo banco das receitas. */
+export function useActiveBrewStore(): ActiveBrewStore {
+  const { state } = useRecipeStoreState();
+  if (state.status !== "ready") {
+    throw new Error("useActiveBrewStore antes de o banco abrir");
+  }
+  return state.brews;
 }

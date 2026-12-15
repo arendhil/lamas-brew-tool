@@ -4,6 +4,7 @@ import { renderRouter, screen } from "expo-router/testing-library";
 import { Alert, type AlertButton } from "react-native";
 
 import { newRecipe, type Recipe } from "../brewing";
+import { fakeBrewAlerts } from "../brew/fake-brew-alerts";
 import { RecipesStack } from "../components/recipes-stack";
 import { t } from "../i18n";
 import RootLayout from "../app/_layout";
@@ -34,7 +35,9 @@ async function renderRecipes(
   initialUrl: string,
   open: () => Promise<Database>,
 ): Promise<void> {
-  const RecipesLayout = () => <RecipesStack open={open} />;
+  const RecipesLayout = () => (
+    <RecipesStack open={open} alerts={fakeBrewAlerts()} />
+  );
   await renderRouter(
     {
       _layout: RootLayout,

@@ -33,6 +33,12 @@ export const MIGRATIONS: readonly string[] = [
     updated_at INTEGER NOT NULL,
     data TEXT NOT NULL
   )`,
+  // Tarefa 0017: estado do app em chave/valor (a brassagem ativa fica em `active_brew`).
+  `CREATE TABLE app_state (
+    key TEXT PRIMARY KEY,
+    updated_at INTEGER NOT NULL,
+    data TEXT NOT NULL
+  )`,
 ];
 
 export class NewerDatabaseError extends Error {

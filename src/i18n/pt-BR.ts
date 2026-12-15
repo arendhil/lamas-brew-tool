@@ -302,4 +302,76 @@ export const ptBR = {
   "recipe.discardMessage": "As mudanças não salvas serão perdidas.",
   "recipe.discard": "Descartar",
   "recipe.keepEditing": "Continuar editando",
+  "recipe.startBrew": "Começar brassagem",
+  "recipes.activeBrew": "Brassagem em andamento: {name}",
+  "recipes.activeBrewUnreadable":
+    "Brassagem em andamento (não foi possível ler)",
+  "brew.title": "Brassagem",
+  "brew.loading": "Abrindo a brassagem…",
+  "brew.none": "Nenhuma brassagem em andamento.",
+  "brew.loadFailed": "Não foi possível abrir a brassagem. Tente de novo.",
+  "brew.recipeUnavailable": "Esta receita não pode ser usada numa brassagem.",
+  "brew.otherActive":
+    "Já há uma brassagem em andamento. Encerre esta antes de começar outra.",
+  "brew.damaged":
+    "Os dados da brassagem em andamento estão danificados e não podem ser lidos.",
+  "brew.newer":
+    "A brassagem em andamento foi gravada por uma versão mais nova do app.",
+  "brew.discard": "Descartar",
+  "brew.discardTitle": "Descartar a brassagem?",
+  "brew.discardMessage":
+    "A brassagem em andamento será apagada. Isso não pode ser desfeito.",
+  "brew.cancel": "Cancelar",
+  "brew.setup.intro":
+    "O app acompanha as rampas e a fervura. Cada etapa começa quando você confirma, e um alarme avisa o fim de cada etapa e cada adição.",
+  "brew.setup.notifications":
+    "Para avisar com o app fechado ou em segundo plano, o app pede permissão para mostrar notificações.",
+  "brew.setup.exactAlarm":
+    "Sem a permissão de alarme exato, o aviso com o app fechado pode atrasar alguns minutos.",
+  "brew.setup.allowExactAlarm": "Permitir alarme exato",
+  "brew.setup.tip":
+    "Alguns celulares atrasam avisos de apps em segundo plano. Se puder, deixe o app aberto com a tela ligada.",
+  "brew.keepAwake": "Manter a tela ligada durante a brassagem",
+  "brew.start": "Começar brassagem",
+  "brew.notificationsDenied":
+    "Notificações desligadas: com o app fechado, não haverá aviso.",
+  "brew.exactAlarmDenied":
+    "Alarme exato desligado: o aviso com o app fechado pode atrasar.",
+  "brew.stepMash": "Rampa {number} de {total}: {name}",
+  "brew.stepBoil": "Fervura",
+  "brew.heatTo": "Aqueça até {temp} °C.",
+  "brew.bringToBoil": "Leve à fervura.",
+  "brew.tempReached": "Temperatura atingida",
+  "brew.boilStarted": "Começou a ferver",
+  "brew.checklist": "Adicionar nesta etapa:",
+  "brew.remaining": "Faltam {time}",
+  "brew.paused": "Pausado",
+  "brew.pause": "Pausar",
+  "brew.resume": "Continuar",
+  "brew.skip": "Pular etapa",
+  "brew.skipTitle": "Pular a etapa?",
+  "brew.skipMessage":
+    "O cronômetro desta etapa para e os alarmes dela são dados como feitos.",
+  "brew.next": "Próximos alarmes:",
+  "brew.alarmAt": "Quando faltar {time}: {text}",
+  "brew.done": "Feito",
+  "brew.doneLabel": "Feito: {text}",
+  "brew.finished": "Fervura concluída. Lembretes:",
+  "brew.noReminders": "Nenhum lembrete.",
+  "brew.end": "Encerrar brassagem",
+  "brew.endTitle": "Encerrar a brassagem?",
+  "brew.endMessage":
+    "Os alarmes são cancelados e a brassagem em andamento é apagada.",
+  "brew.actionFailed": "Não foi possível concluir. Tente de novo.",
+  "brew.alarm.mashEnd": "Fim da rampa {number}",
+  "brew.alarm.boilEnd": "Fim da fervura",
+  "brew.alarm.add": "Adicionar {items}",
+  "brew.alarm.boilEndAdd": "Fim da fervura. Adicionar {items}",
+  "brew.notification.title": "Brassagem",
+  "brew.notification.body": "{stage}: {text}",
+  "brew.item.hop": "{name}, {mass} g",
+  "brew.item.other": "{name}, {amount}",
+  "brew.reminder.day": "{stage}, dia {day}: {item}",
+  "brew.reminder": "{stage}: {item}",
+  "brew.channelName": "Alarmes da brassagem",
 } as const;

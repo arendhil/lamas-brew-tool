@@ -46,7 +46,9 @@ cronômetro antes do PDF; parte da Fase 3 vem para cá:
 2. Telas de receita: lista, receita com estimativas e editor (criar, editar, duplicar, excluir) — feita (0016).
 3. Modo brassagem: etapas que só começam quando a pessoa confirma ("temperatura atingida", "começou a
    ferver"), cronômetro pelo relógio, notificações locais agendadas (tocam em segundo plano), som contínuo até
-   "feito" com o app aberto e tela ligada com a concordância da pessoa — tarefa 0017.
+   "feito" com o app aberto e tela ligada com a concordância da pessoa — feita (0017), só mostura e fervura;
+   whirlpool e resfriamento com cronômetro ficaram no backlog.
+4. Abas no lugar da pilha (item da 0004) — tarefa 0018.
 
 ## Fase 3 — Modo brassagem
 O cronômetro, os alarmes e a tela ligada entram na fatia 3 da Fase 2 (tarefa 0017). Fica aqui o registro por

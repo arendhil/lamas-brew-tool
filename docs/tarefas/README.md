@@ -18,3 +18,4 @@ O status de cada tarefa fica no cabeçalho do próprio arquivo. Modelo: [`../mod
 - [0014 — Inoculação de fermento](0014-inoculacao.md)
 - [0015 — Receitas salvas no aparelho](0015-receitas.md)
 - [0016 — Telas de receita](0016-telas-de-receita.md)
+- [0017 — Modo brassagem](0017-modo-brassagem.md)

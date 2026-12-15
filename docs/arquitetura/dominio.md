@@ -115,6 +115,13 @@ classDiagram
   `day` só na fermentação. `parseRecipe` lê o JSON salvo e devolve `ok` (com a lista `fixes` dos campos
   corrigidos), `newer` (formato mais novo que o do app) ou `damaged`; só `ok` pode ser editada
   (`canEdit`). `validateRecipe` usa a mesma leitura: lista vazia = receita válida.
+- **`BrewSession`** (tarefa 0017): a brassagem em andamento, com versão de formato
+  (`BREW_SESSION_FORMAT_VERSION`), uma cópia da receita, a etapa corrente, a fase (`waiting`, `running`,
+  `paused`), o instante em que a etapa voltou a correr, o tempo corrido antes disso, os ids dos alarmes
+  confirmados e a escolha da tela ligada. As etapas (`BrewStep`: rampas de mostura e fervura, cada uma com
+  seus `BrewAlarm`) são montadas da receita por `buildBrewSteps`; depois da fervura vêm os lembretes
+  (`brewReminders`). O tempo corrido fica sempre em [0, duração]. `parseBrewSession` devolve `ok`, `newer` ou
+  `damaged`.
 
 ## Módulos de cálculo
 
@@ -128,6 +135,7 @@ classDiagram
 | `src/brewing/carbonation.ts` | `residualCo2`, `primingGrams`, `primingSugar`, `kegPressurePsi`, `kegPressure` | `src/brewing/carbonation.test.ts` | [0013](../tarefas/0013-carbonatacao.md) |
 | `src/brewing/yeast.ts` | `cellsNeeded`, `billionsPerPack`, `pitchYeast` | `src/brewing/yeast.test.ts` | [0014](../tarefas/0014-inoculacao.md) |
 | `src/brewing/recipe.ts` | `newRecipe`, `validateRecipe`, `parseRecipe`, `canEdit`, `copyRecipe`, `estimateRecipe`, `sameRecipe` (iguais até 1e-6 relativo: mudanças não salvas) | `src/brewing/recipe.test.ts` | [0015](../tarefas/0015-receitas.md), [0016](../tarefas/0016-telas-de-receita.md) |
+| `src/brewing/brew-session.ts` | `buildBrewSteps`, `brewReminders`, `startBrew`, `confirmStepStart`, `pauseBrew`, `resumeBrew`, `skipStep`, `confirmAlarm`, `remainingMs`, `dueAlarms`, `futureAlarms`, `parseBrewSession` | `src/brewing/brew-session.test.ts` | [0017](../tarefas/0017-modo-brassagem.md) |
 
 Regras comuns:
 - As funções lançam `RangeError` só como guarda. As telas validam antes e mostram o erro, sem depender da

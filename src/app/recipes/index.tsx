@@ -3,7 +3,11 @@ import { useCallback, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { t } from "@/i18n";
-import { useRecipeStore } from "@/storage/recipe-store-context";
+import { type ParsedBrewSession } from "@/brewing";
+import {
+  useActiveBrewStore,
+  useRecipeStore,
+} from "@/storage/recipe-store-context";
 import type { RecipeSummary } from "@/storage/recipes";
 import { colors, spacing } from "@/theme";
 
@@ -24,6 +28,8 @@ function summaryTitle(item: RecipeSummary): string {
 /** Lista de receitas (tarefa 0016), da editada mais recentemente para a mais antiga. */
 export default function RecipesScreen() {
   const store = useRecipeStore();
+  const brews = useActiveBrewStore();
+  const [brew, setBrew] = useState<ParsedBrewSession>();
   const [items, setItems] = useState<readonly RecipeSummary[]>();
   const [failed, setFailed] = useState(false);
 
@@ -42,10 +48,17 @@ export default function RecipesScreen() {
           if (active) setFailed(true);
         },
       );
+      // Brassagem em andamento (tarefa 0017). Uma falha aqui não impede a lista.
+      brews.get().then(
+        (parsed) => {
+          if (active) setBrew(parsed);
+        },
+        () => undefined,
+      );
       return () => {
         active = false;
       };
-    }, [store]),
+    }, [store, brews]),
   );
 
   return (
@@ -53,6 +66,17 @@ export default function RecipesScreen() {
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={styles.content}
     >
+      {brew !== undefined && (
+        <Link href="/recipes/brew" asChild>
+          <Pressable accessibilityRole="button" style={styles.button}>
+            <Text style={styles.buttonText}>
+              {brew.status === "ok"
+                ? t("recipes.activeBrew", { name: brew.session.recipe.name })
+                : t("recipes.activeBrewUnreadable")}
+            </Text>
+          </Pressable>
+        </Link>
+      )}
       <Link href="/recipes/edit" asChild>
         <Pressable accessibilityRole="button" style={styles.button}>
           <Text style={styles.buttonText}>{t("recipes.new")}</Text>

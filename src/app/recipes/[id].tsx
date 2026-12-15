@@ -292,6 +292,21 @@ export default function RecipeScreen() {
               >
                 <Text style={styles.buttonText}>{t("recipe.duplicate")}</Text>
               </Pressable>
+              {/* Abre o preparo; a brassagem só começa com outro toque, lá. */}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ disabled: busy }}
+                disabled={busy}
+                onPress={() =>
+                  router.push({
+                    pathname: "/recipes/brew",
+                    params: { recipeId: String(stored.id) },
+                  })
+                }
+                style={styles.button}
+              >
+                <Text style={styles.buttonText}>{t("recipe.startBrew")}</Text>
+              </Pressable>
             </>
           )}
           <Pressable
