@@ -1,6 +1,6 @@
 // Avisos do modo brassagem (tarefa 0017): notificações agendadas, som do alarme e permissões, atrás de uma
 // interface só. No app a implementação é a do Expo (expo-brew-alerts.ts); nos testes, o falso
-// (fake-brew-alerts.ts). `RecipesStack` recebe a implementação e a entrega às telas por este contexto.
+// (fake-brew-alerts.ts). `AppTabs` recebe a implementação e a entrega às telas por este contexto.
 import { createContext, useContext, type ReactNode } from "react";
 
 /** Notificação a agendar: título e texto já prontos para mostrar. */

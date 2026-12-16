@@ -23,6 +23,8 @@ module.exports = defineConfig([
       "**/*.test.*",
       "src/__tests__/**",
       "src/storage/node-database.ts",
+      // Helper dos testes de tela (tarefa 0018): monta o app com o banco em memória.
+      "src/testing/**",
     ],
     rules: {
       "no-restricted-imports": [

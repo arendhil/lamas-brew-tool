@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
-import HydrometerScreen from "../app/hydrometer";
+import HydrometerScreen from "../app/(calculators)/hydrometer";
 import { t } from "../i18n";
 
 const reading = () => screen.getByLabelText(t("hydrometer.reading"));

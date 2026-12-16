@@ -41,16 +41,19 @@ a lógica e os textos podem ser testados em Node e reaproveitados nas fases segu
 `eslint.config.js` e roda no `npm run lint` (tarefa 0002).
 
 `src/storage/` não é puro: importa o `expo-sqlite` (só em `src/storage/expo-database.ts`) e usa `@/brewing` para
-validar e ler as receitas. A regra de pureza não se aplica a ele (tarefa 0015). Só a pilha de receitas
-(`src/app/recipes/`) abre o banco (tarefa 0016); o menu e as calculadoras não o importam.
+validar e ler as receitas. A regra de pureza não se aplica a ele (tarefa 0015). Desde as abas (tarefa 0018), o
+banco abre na partida, em `AppTabs` (`src/components/app-tabs.tsx`), porque as abas nativas montam todas ao
+abrir. Só as abas Receitas e Brassagem usam o banco, atrás do `StoreGate`; as calculadoras e o Sobre não o
+importam e funcionam com o banco carregando ou em erro.
 
 `src/brew/` (tarefa 0017) também não é puro: `src/brew/expo-brew-alerts.ts` importa o `expo-notifications` e o
-`expo-audio`, e só `src/app/recipes/_layout.tsx` o importa. As telas recebem os avisos pela interface
+`expo-audio`, e só `src/app/_layout.tsx` o importa. As telas recebem os avisos pela interface
 `BrewAlerts`, por contexto, como recebem o banco.
 
 **Código só de teste:** `node:*` e `src/storage/node-database.ts` não podem ser importados por nenhum arquivo de
 `src/` fora dos testes (bloco no `eslint.config.js`, antes do de pureza, tarefa 0016). Também são só de teste
-`src/brew/fake-brew-alerts.ts` (avisos falsos) e `__mocks__/expo-notifications.ts`, na raiz do projeto: o Jest
+`src/brew/fake-brew-alerts.ts` (avisos falsos), `src/testing/render-app.tsx` (o app inteiro com o banco em memória,
+tarefa 0018, fora do bloco no `eslint.config.js`) e `__mocks__/expo-notifications.ts`, na raiz do projeto: o Jest
 usa esse arquivo no lugar do `expo-notifications` em todos os testes, porque os substitutos que o `jest-expo`
 dá ao módulo nativo não devolvem o que a biblioteca espera (tarefa 0017, plano v2.2).
 
@@ -62,21 +65,24 @@ entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
 ### `src/app/` (rotas do expo-router; cada arquivo é uma tela)
 | Arquivo | Papel | Tarefa |
 |---|---|---|
-| `src/app/_layout.tsx` | pilha de navegação, títulos e tema do cabeçalho; `recipes` sem cabeçalho (tem o seu); toque numa notificação da brassagem (`useBrewNotificationTap`) | 0004, 0016, 0017 |
-| `src/app/index.tsx` | menu: "Receitas" e as calculadoras (lista `CALCULATORS`) | 0004, 0006, 0016 |
-| `src/app/about.tsx` | Sobre (versão do app) | 0004 |
-| `src/app/converter.tsx` | conversor de unidades | [0006](../tarefas/0006-conversor-de-unidades.md) |
-| `src/app/hydrometer.tsx` | correção de temperatura do densímetro | [0007](../tarefas/0007-correcao-temperatura-densimetro.md) |
-| `src/app/abv.tsx` | ABV por densímetro | [0009](../tarefas/0009-abv-densimetro.md) |
-| `src/app/refractometer.tsx` | refratômetro com WCF | [0010](../tarefas/0010-refratometro-wcf.md) |
-| `src/app/ibu.tsx` | IBU com vários lúpulos | [0011](../tarefas/0011-ibu.md) |
-| `src/app/carbonation.tsx` | carbonatação: açúcar de priming na garrafa ou pressão no barril | [0013](../tarefas/0013-carbonatacao.md) |
-| `src/app/yeast.tsx` | inoculação de fermento: células, gramas ou pacotes e taxa real | [0014](../tarefas/0014-inoculacao.md) |
-| `src/app/recipes/_layout.tsx` | pilha de receitas: `RecipesStack` com o `openDatabase` do aparelho e os avisos do Expo (`expoBrewAlerts`) | [0016](../tarefas/0016-telas-de-receita.md), [0017](../tarefas/0017-modo-brassagem.md) |
+| `src/app/_layout.tsx` | `AppTabs` com o `openDatabase` do aparelho e os avisos do Expo (`expoBrewAlerts`) | 0004, 0016, 0017, [0018](../tarefas/0018-abas.md) |
+| `src/app/(calculators)/_layout.tsx` | pilha da aba Calculadoras; o grupo não muda os endereços (`/`, `/converter`…) | [0018](../tarefas/0018-abas.md) |
+| `src/app/(calculators)/index.tsx` | menu das calculadoras (lista `CALCULATORS`) | 0004, 0006, 0016, 0018 |
+| `src/app/(calculators)/converter.tsx` | conversor de unidades | [0006](../tarefas/0006-conversor-de-unidades.md) |
+| `src/app/(calculators)/hydrometer.tsx` | correção de temperatura do densímetro | [0007](../tarefas/0007-correcao-temperatura-densimetro.md) |
+| `src/app/(calculators)/abv.tsx` | ABV por densímetro | [0009](../tarefas/0009-abv-densimetro.md) |
+| `src/app/(calculators)/refractometer.tsx` | refratômetro com WCF | [0010](../tarefas/0010-refratometro-wcf.md) |
+| `src/app/(calculators)/ibu.tsx` | IBU com vários lúpulos | [0011](../tarefas/0011-ibu.md) |
+| `src/app/(calculators)/carbonation.tsx` | carbonatação: açúcar de priming na garrafa ou pressão no barril | [0013](../tarefas/0013-carbonatacao.md) |
+| `src/app/(calculators)/yeast.tsx` | inoculação de fermento: células, gramas ou pacotes e taxa real | [0014](../tarefas/0014-inoculacao.md) |
+| `src/app/recipes/_layout.tsx` | pilha da aba Receitas, com o `StoreGate`; a lista fica sempre por baixo (`initialRouteName`) | [0016](../tarefas/0016-telas-de-receita.md), [0018](../tarefas/0018-abas.md) |
 | `src/app/recipes/index.tsx` | lista de receitas (recarrega ao voltar), com os avisos de danificada e de versão mais nova; no topo, a brassagem em andamento | [0016](../tarefas/0016-telas-de-receita.md), [0017](../tarefas/0017-modo-brassagem.md) |
 | `src/app/recipes/[id].tsx` | receita só leitura, com estimativas; Editar, Duplicar, Começar brassagem e Excluir (com confirmação) | [0016](../tarefas/0016-telas-de-receita.md), [0017](../tarefas/0017-modo-brassagem.md) |
 | `src/app/recipes/edit.tsx` | editor: sem `id` cria; com `id` só edita receita existente e editável; estimativas fixas no topo | [0016](../tarefas/0016-telas-de-receita.md) |
-| `src/app/recipes/brew.tsx` | modo brassagem: com brassagem ativa, o andamento (etapa, cronômetro, alarmes com "Feito", pausar, pular, encerrar, tela ligada); sem ela e com `recipeId`, o preparo (permissões e tela ligada) | [0017](../tarefas/0017-modo-brassagem.md) |
+| `src/app/brew/_layout.tsx` | pilha da aba Brassagem, com o `StoreGate` | [0018](../tarefas/0018-abas.md) |
+| `src/app/brew/index.tsx` | modo brassagem: com brassagem ativa, o andamento (etapa, cronômetro, alarmes com "Feito", pausar, pular, encerrar, tela ligada); sem ela e com `recipeId`, o preparo (permissões e tela ligada). Fica montada em qualquer aba: o som e a tela ligada valem em todas, e um alarme novo traz o app para a aba | [0017](../tarefas/0017-modo-brassagem.md), [0018](../tarefas/0018-abas.md) |
+| `src/app/about/_layout.tsx` | pilha da aba Sobre | [0018](../tarefas/0018-abas.md) |
+| `src/app/about/index.tsx` | Sobre (versão do app) | 0004 |
 
 ### `src/components/`
 | Arquivo | Papel |
@@ -94,7 +100,7 @@ entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
 | `src/components/other-row.tsx` | outro ingrediente do editor (quantidade em texto livre) |
 | `src/components/mash-step-row.tsx` | uma rampa de mostura do editor |
 | `src/components/recipe-estimates.tsx` | faixa de estimativas (OG, FG, ABV, IBU, cor, BU:GU), no editor e na tela da receita |
-| `src/components/recipes-stack.tsx` | `RecipesStack`: providers do banco e dos avisos da brassagem (`alerts`), a pilha de receitas e a tela de carregando ou erro (uma só, via `screenLayout`) |
+| `src/components/app-tabs.tsx` | `AppTabs`: as quatro abas nativas (ícones Material no Android, SF Symbols no iOS), os providers do banco e dos avisos da brassagem, a `StatusBar` e o toque numa notificação; `StoreGate`: carregando ou erro do banco, nas pilhas de Receitas e Brassagem (tarefa 0018) |
 
 ### `src/brewing/` (puro)
 | Arquivo | Papel |
@@ -125,8 +131,8 @@ Detalhes, fontes e testes de cada um: [modelo de domínio](dominio.md).
 Tabela `recipes(id, updated_at, data)`: a receita inteira em JSON, com a versão do formato; `updated_at` em
 epoch ms (UTC). Migração 2 (tarefa 0017): tabela `app_state(key, updated_at, data)`, estado do app em
 chave/valor; a brassagem ativa é a chave `active_brew`, e a chave primária garante uma brassagem por vez. Nos testes (`src/storage/recipes.test.ts` e os testes de tela), a mesma interface roda sobre o
-`node:sqlite` em memória (`node-database.ts`). Os testes de tela montam `RecipesStack` com esse banco no lugar
-de `src/app/recipes/_layout.tsx`; o layout raiz testado é o real.
+`node:sqlite` em memória (`node-database.ts`). Os testes de tela montam o app por `renderApp`
+(`src/testing/render-app.tsx`): `AppTabs` com esse banco e os avisos falsos no lugar de `src/app/_layout.tsx`.
 
 ### `src/i18n/` (puro) e tema
 | Arquivo | Papel |
@@ -135,7 +141,7 @@ de `src/app/recipes/_layout.tsx`; o layout raiz testado é o real.
 | `src/i18n/pt-BR.ts` | os textos em pt-BR |
 | `src/i18n/number.ts` | `parseDecimal` (vírgula ou ponto) e `formatDecimal` (vírgula decimal) |
 | `src/i18n/recipe-text.ts` | textos de partes da receita: `timingText` ("Fervura, 10 min") e `fermentableKindText` (tarefa 0016) |
-| `src/theme.ts` | paleta Lamas, cores por função (com contraste testado) e espaçamentos |
+| `src/theme.ts` | paleta Lamas, cores por função (com contraste testado), espaçamentos, `stackScreenOptions` (cabeçalho das pilhas) e `tabBarColors` (tarefa 0018) |
 
 ### `src/brew/` (avisos do modo brassagem, [0017](../tarefas/0017-modo-brassagem.md))
 | Arquivo | Papel |
@@ -143,7 +149,7 @@ de `src/app/recipes/_layout.tsx`; o layout raiz testado é o real.
 | `src/brew/brew-alerts.tsx` | interface `BrewAlerts` (`syncAlarms`, som, permissões), `BrewAlertsProvider` e `useBrewAlerts` |
 | `src/brew/expo-brew-alerts.ts` | `expoBrewAlerts`: canal `brew-alarm-v1`, notificações agendadas por data, som em repetição (`expo-audio`) e alarme exato; não roda no Jest |
 | `src/brew/fake-brew-alerts.ts` | `fakeBrewAlerts`: avisos falsos para os testes de tela |
-| `src/brew/notification-tap.ts` | `useBrewNotificationTap`: o toque numa notificação abre `/recipes/brew`, sem ler os dados dela |
+| `src/brew/notification-tap.ts` | `useBrewNotificationTap`: o toque numa notificação abre a aba Brassagem (`BREW_ROUTE`, `/brew`), sem ler os dados dela; usa o `useRouter`, que já existe na partida a frio |
 
 `syncAlarms` cancela todas as notificações agendadas e agenda as que `futureAlarms` devolve. A tela grava o
 estado no banco e só depois sincroniza; sincroniza também ao abrir e quando o app volta ao primeiro plano. Se o
@@ -153,26 +159,36 @@ app morrer entre as duas coisas, a próxima sincronização conserta.
 
 ```mermaid
 flowchart LR
-  index["Inicio: menu"] --> converter["Conversor"]
-  index --> hydrometer["Correcao do densimetro"]
-  index --> abv["ABV por densimetro"]
-  index --> refractometer["Refratometro"]
-  index --> ibu["IBU"]
-  index --> carbonation["Carbonatacao"]
-  index --> yeast["Inoculacao"]
-  index --> about["Sobre"]
-  index --> recipes["Receitas: lista"]
+  subgraph tabs["Abas (NativeTabs)"]
+    calc["Calculadoras"]
+    recipes["Receitas"]
+    brew["Brassagem"]
+    about["Sobre"]
+  end
+  calc --> converter["Conversor"]
+  calc --> hydrometer["Correcao do densimetro"]
+  calc --> abv["ABV por densimetro"]
+  calc --> refractometer["Refratometro"]
+  calc --> ibu["IBU"]
+  calc --> carbonation["Carbonatacao"]
+  calc --> yeast["Inoculacao"]
   recipes --> recipe["Receita"]
   recipes --> edit["Editor (nova)"]
   recipe --> edit2["Editor (editar)"]
   recipe --> copy["Copia aberta"]
-  recipe --> brew["Brassagem: preparo e andamento"]
-  recipes --> brew
-  notification(["Toque numa notificacao"]) --> brew
+  recipe -. "navigate" .-> brew
+  recipes -. "navigate" .-> brew
+  notification(["Toque numa notificacao"]) -.-> brew
+  alarm(["Alarme novo vencido"]) -.-> brew
 ```
 
-Todas as telas ficam numa pilha (`Stack`), com o botão de voltar do cabeçalho. Toda rota pode ser aberta por
-deep link (`scheme` `lamasbrewtool`); por isso nenhuma rota faz ação destrutiva a partir de parâmetros. Nas
-receitas (tarefa 0016), o `id` só escolhe o que mostrar: duplicar, excluir e salvar dependem de um toque, e o
-editor com `id` inválido, inexistente ou de receita não editável mostra o aviso e nunca entra no modo criar.
-Na brassagem (tarefa 0017), o `recipeId` só abre o preparo: começar depende de um toque. As receitas têm uma pilha própria (`src/app/recipes/_layout.tsx`), dentro da pilha principal.
+Quatro abas nativas (tarefa 0018), cada uma com a sua pilha (`Stack`) e o botão de voltar do cabeçalho. As abas
+montam todas ao abrir; trocar de aba mantém a tela aberta em cada uma. Tudo que leva à brassagem usa
+`router.navigate` para `/brew`, nunca `push`, para não empilhar outra tela de brassagem. O Android aceita até 5
+abas: sobra uma vaga. O registro por lote da Fase 3 deve entrar na aba Brassagem, sem criar outra aba.
+
+Toda rota pode ser aberta por deep link (`scheme` `lamasbrewtool`); por isso nenhuma rota faz ação destrutiva a
+partir de parâmetros. Nas receitas (tarefa 0016), o `id` só escolhe o que mostrar: duplicar, excluir e salvar
+dependem de um toque, e o editor com `id` inválido, inexistente ou de receita não editável mostra o aviso e nunca
+entra no modo criar. Na brassagem (tarefa 0017), o `recipeId` só abre o preparo: começar depende de um toque, e a
+tela limpa o parâmetro ao começar e ao encerrar (tarefa 0018).

@@ -30,6 +30,20 @@ export const contrastPairs: readonly (readonly [
   [colors.buttonText, colors.buttonBackground],
 ];
 
+/** Opções das pilhas de cada aba (tarefa 0018): cabeçalho e fundo da paleta. */
+export const stackScreenOptions = {
+  headerStyle: { backgroundColor: colors.headerBackground },
+  headerTintColor: colors.headerText,
+  contentStyle: { backgroundColor: colors.background },
+} as const;
+
+/** Cores da barra de abas (tarefa 0018): os mesmos pares do cabeçalho e dos botões, com contraste testado. */
+export const tabBarColors = {
+  background: colors.headerBackground,
+  item: colors.headerText,
+  selected: colors.buttonText,
+} as const;
+
 export const spacing = {
   sm: 8,
   md: 16,

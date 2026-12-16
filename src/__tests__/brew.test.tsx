@@ -1,8 +1,9 @@
-// Modo brassagem (tarefa 0017), de ponta a ponta: banco em memória, relógio falso (só o Date) e avisos falsos.
+// Modo brassagem (tarefas 0017 e 0018), de ponta a ponta, com o app inteiro (as quatro abas): banco em memória, relógio falso (só o Date) e avisos falsos.
 // A combinatória de tempo fica em src/brewing/brew-session.test.ts; aqui ficam os fluxos da tela.
-import { act, fireEvent, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, waitFor, within } from "@testing-library/react-native";
 import * as notifications from "expo-notifications";
-import { renderRouter, screen } from "expo-router/testing-library";
+import { router } from "expo-router";
+import { screen } from "expo-router/testing-library";
 import {
   Alert,
   AppState,
@@ -18,21 +19,14 @@ import {
   type Recipe,
 } from "../brewing";
 import { fakeBrewAlerts, type FakeBrewAlerts } from "../brew/fake-brew-alerts";
-import { RecipesStack } from "../components/recipes-stack";
 import { t } from "../i18n";
-import RootLayout from "../app/_layout";
-import HomeScreen from "../app/index";
-import RecipeScreen from "../app/recipes/[id]";
-import BrewScreen from "../app/recipes/brew";
-import EditRecipeScreen from "../app/recipes/edit";
-import RecipesScreen from "../app/recipes/index";
+import { focusedTab, freshDatabase, renderApp } from "../testing/render-app";
 import { createActiveBrewStore } from "../storage/active-brew";
-import { migrate, type Database } from "../storage/database";
-import { nodeDatabase } from "../storage/node-database";
+import type { Database } from "../storage/database";
 import { createRecipeStore } from "../storage/recipes";
 
 // O Jest troca expo-notifications pelo substituto de __mocks__/ (plano v2.2).
-const { simulateNotificationTap } =
+const { setLastNotificationResponse, simulateNotificationTap } =
   notifications as unknown as typeof import("../../__mocks__/expo-notifications");
 
 const MIN = 60_000;
@@ -70,39 +64,32 @@ function sample(overrides: Partial<Recipe> = {}): Recipe {
 const boilOnly = () => sample({ mashSteps: [] });
 
 async function setup(recipes: Recipe[] = [sample()]) {
-  const db = nodeDatabase();
-  await migrate(db);
+  const db = await freshDatabase();
   const store = createRecipeStore(db);
   for (const recipe of recipes) await store.create(recipe);
   return { db, brews: createActiveBrewStore(db) };
 }
 
+/** O app inteiro (tarefa 0018), aberto em `initialUrl`, com o banco `db` e os avisos `alerts`. */
 async function renderBrew(
   initialUrl: string,
   db: Database,
   alerts: FakeBrewAlerts = fakeBrewAlerts(),
 ): Promise<FakeBrewAlerts> {
-  const open = async () => db;
-  const RecipesLayout = () => <RecipesStack open={open} alerts={alerts} />;
-  await renderRouter(
-    {
-      _layout: RootLayout,
-      index: HomeScreen,
-      "recipes/_layout": RecipesLayout,
-      "recipes/index": RecipesScreen,
-      "recipes/[id]": RecipeScreen,
-      "recipes/edit": EditRecipeScreen,
-      "recipes/brew": BrewScreen,
-    },
-    { initialUrl },
-  );
+  await renderApp(initialUrl, { db, alerts });
   return alerts;
 }
 
-const button = (text: string) => screen.getByRole("button", { name: text });
+/** Botões só da aba em foco: "Começar brassagem" existe na receita e na aba Brassagem. */
+const button = (text: string) =>
+  within(focusedTab()).getByRole("button", { name: text });
 
 async function press(text: string): Promise<void> {
-  await fireEvent.press(await screen.findByRole("button", { name: text }));
+  await fireEvent.press(
+    await waitFor(() =>
+      within(focusedTab()).getByRole("button", { name: text }),
+    ),
+  );
 }
 
 /** Aperta o botão `text` do último Alert mostrado (um botão sem `onPress`, como Cancelar, só fecha). */
@@ -168,7 +155,7 @@ describe("começar", () => {
     const alerts = await renderBrew("/recipes/1", db);
 
     await press(t("recipe.startBrew"));
-    await waitFor(() => expect(screen).toHavePathname("/recipes/brew"));
+    await waitFor(() => expect(screen).toHavePathname("/brew"));
     expect(await screen.findByText(t("brew.setup.intro"))).toBeTruthy();
     // Abrir o preparo não começa nada.
     expect(await brews.get()).toBeUndefined();
@@ -188,7 +175,7 @@ describe("começar", () => {
   it("com as notificações negadas, começa do mesmo jeito e mostra o aviso", async () => {
     const { db } = await setup();
     await renderBrew(
-      "/recipes/brew?recipeId=1",
+      "/brew?recipeId=1",
       db,
       fakeBrewAlerts({ notificationAnswer: "denied", exactAlarm: "denied" }),
     );
@@ -202,7 +189,7 @@ describe("começar", () => {
   it("o alarme exato negado pode ser pedido no preparo", async () => {
     const { db } = await setup();
     const alerts = await renderBrew(
-      "/recipes/brew?recipeId=1",
+      "/brew?recipeId=1",
       db,
       fakeBrewAlerts({ exactAlarm: "denied", exactAlarmAnswer: "granted" }),
     );
@@ -215,21 +202,21 @@ describe("começar", () => {
 
   it("um link com recipeId não começa nada sozinho", async () => {
     const { db, brews } = await setup();
-    await renderBrew("/recipes/brew?recipeId=1", db);
+    await renderBrew("/brew?recipeId=1", db);
     expect(await screen.findByText(t("brew.start"))).toBeTruthy();
     expect(await brews.get()).toBeUndefined();
   });
 
   it("sem brassagem nem receita, avisa que não há brassagem", async () => {
     const { db } = await setup();
-    await renderBrew("/recipes/brew", db);
+    await renderBrew("/brew", db);
     expect(await screen.findByText(t("brew.none"))).toBeTruthy();
   });
 
   it("com outra brassagem ativa, mostra a ativa e o aviso, sem preparo", async () => {
     const { db, brews } = await setup([sample(), sample({ name: "Stout" })]);
     await brews.start(startBrew(sample(), 1, false));
-    await renderBrew("/recipes/brew?recipeId=2", db);
+    await renderBrew("/brew?recipeId=2", db);
     expect(await screen.findByText(t("brew.otherActive"))).toBeTruthy();
     expect(screen.getByText("Pale Ale")).toBeTruthy();
     expect(screen.queryByText(t("brew.start"))).toBeNull();
@@ -237,7 +224,7 @@ describe("começar", () => {
 
   it("uma brassagem que começou enquanto o preparo estava aberto não é sobrescrita", async () => {
     const { db, brews } = await setup([sample(), sample({ name: "Stout" })]);
-    await renderBrew("/recipes/brew?recipeId=2", db);
+    await renderBrew("/brew?recipeId=2", db);
     await screen.findByText(t("brew.start"));
     await brews.start(startBrew(sample(), 1, false));
     await press(t("brew.start"));
@@ -253,7 +240,7 @@ describe("andamento", () => {
   it("confirmar a temperatura liga o cronômetro e agenda o fim da rampa", async () => {
     const { db, brews } = await setup();
     await brews.start(startBrew(sample(), 1, false));
-    const alerts = await renderBrew("/recipes/brew", db);
+    const alerts = await renderBrew("/brew", db);
 
     await press(t("brew.tempReached"));
     expect(
@@ -275,7 +262,7 @@ describe("andamento", () => {
   it('o alarme vencido toca até o "Feito"; a notificação não leva o nome da receita', async () => {
     const { db, brews } = await setup([boilOnly()]);
     await brews.start(startBrew(boilOnly(), 1, false));
-    const alerts = await renderBrew("/recipes/brew", db);
+    const alerts = await renderBrew("/brew", db);
 
     await press(t("brew.boilStarted"));
     const magnum = t("brew.alarm.add", {
@@ -307,7 +294,7 @@ describe("andamento", () => {
   it("pausar cancela os alarmes e continuar agenda de novo, sem contar a pausa", async () => {
     const { db, brews } = await setup();
     await brews.start(confirmStepStart(startBrew(sample(), 1, false), T0));
-    const alerts = await renderBrew("/recipes/brew", db);
+    const alerts = await renderBrew("/brew", db);
 
     setClock(T0 + 10 * MIN);
     await press(t("brew.pause"));
@@ -327,7 +314,7 @@ describe("andamento", () => {
   it("pular a etapa pede confirmação e vai para a fervura", async () => {
     const { db, brews } = await setup();
     await brews.start(confirmStepStart(startBrew(sample(), 1, false), T0));
-    await renderBrew("/recipes/brew", db);
+    await renderBrew("/brew", db);
 
     await press(t("brew.skip"));
     await pressAlert(t("brew.cancel"));
@@ -347,7 +334,7 @@ describe("andamento", () => {
     const { db, brews } = await setup([recipe]);
     await brews.start(confirmStepStart(startBrew(recipe, 1, false), T0));
     setClock(T0 + 60 * MIN);
-    const alerts = await renderBrew("/recipes/brew", db);
+    const alerts = await renderBrew("/brew", db);
 
     const end = t("brew.alarm.boilEnd");
     await fireEvent.press(
@@ -376,7 +363,7 @@ describe("reabrir e voltar ao primeiro plano", () => {
     };
     await brews.start(running);
     setClock(T0 + 55 * MIN);
-    const alerts = await renderBrew("/recipes/brew", db);
+    const alerts = await renderBrew("/brew", db);
 
     const cascade = t("brew.alarm.add", {
       items: t("brew.item.hop", { name: "Cascade", mass: "30" }),
@@ -395,7 +382,7 @@ describe("reabrir e voltar ao primeiro plano", () => {
     const { db, brews } = await setup();
     await brews.start(startBrew(sample(), 1, false));
     const alerts = fakeBrewAlerts();
-    await renderBrew("/recipes/brew", db, alerts);
+    await renderBrew("/brew", db, alerts);
 
     alerts.failNextSyncs = 1;
     await press(t("brew.tempReached"));
@@ -416,7 +403,7 @@ describe("reabrir e voltar ao primeiro plano", () => {
   it("voltar ao primeiro plano recalcula o restante e mostra o alarme vencido", async () => {
     const { db, brews } = await setup();
     await brews.start(confirmStepStart(startBrew(sample(), 1, false), T0));
-    const alerts = await renderBrew("/recipes/brew", db);
+    const alerts = await renderBrew("/brew", db);
     expect(
       await screen.findByText(t("brew.remaining", { time: "60:00" })),
     ).toBeTruthy();
@@ -439,7 +426,7 @@ describe("reabrir e voltar ao primeiro plano", () => {
     await act(async () => {
       simulateNotificationTap();
     });
-    await waitFor(() => expect(screen).toHavePathname("/recipes/brew"));
+    await waitFor(() => expect(screen).toHavePathname("/brew"));
     expect(await screen.findByText(t("brew.tempReached"))).toBeTruthy();
   });
 
@@ -450,14 +437,81 @@ describe("reabrir e voltar ao primeiro plano", () => {
     await fireEvent.press(
       await screen.findByText(t("recipes.activeBrew", { name: "Pale Ale" })),
     );
-    await waitFor(() => expect(screen).toHavePathname("/recipes/brew"));
+    await waitFor(() => expect(screen).toHavePathname("/brew"));
+  });
+});
+
+describe("na aba Brassagem (tarefa 0018)", () => {
+  it("a tela da brassagem já está montada com o app na aba Calculadoras, com a tela ligada", async () => {
+    const { db, brews } = await setup();
+    await brews.start(startBrew(sample(), 1, true));
+    await renderBrew("/", db);
+    expect(screen).toHavePathname("/");
+    expect(await screen.findByTestId("keep-awake")).toBeTruthy();
+    expect(screen.getByText(t("brew.tempReached"))).toBeTruthy();
+  });
+
+  it("começar pela receita duas vezes, por receitas diferentes, deixa uma tela de brassagem só", async () => {
+    const { db } = await setup([sample(), sample({ name: "Stout" })]);
+    await renderBrew("/recipes/1", db);
+    await press(t("recipe.startBrew"));
+    await waitFor(() => expect(screen).toHavePathname("/brew"));
+
+    await act(async () => router.navigate("/recipes/2"));
+    await press(t("recipe.startBrew"));
+    await waitFor(() => expect(screen).toHavePathname("/brew"));
+    expect(await screen.findAllByText(t("brew.setup.intro"))).toHaveLength(1);
+    // O preparo é o da segunda receita.
+    expect(within(focusedTab()).getByText("Stout")).toBeTruthy();
+  });
+
+  it("encerrar e voltar ao primeiro plano mostra que não há brassagem, sem reabrir o preparo", async () => {
+    const { db } = await setup();
+    await renderBrew("/brew?recipeId=1", db);
+    await press(t("brew.start"));
+    await press(t("brew.end"));
+    await pressAlert(t("brew.end"));
+    expect(await screen.findByText(t("brew.none"))).toBeTruthy();
+
+    await comeBackAfter(MIN);
+    expect(await screen.findByText(t("brew.none"))).toBeTruthy();
+    expect(screen.queryByText(t("brew.setup.intro"))).toBeNull();
+  });
+
+  it("um alarme que vence em outra aba toca e leva o app para a aba Brassagem, uma vez por alarme", async () => {
+    const recipe = sample({ mashSteps: [], hops: [hop("Cascade", 10)] });
+    const { db, brews } = await setup([recipe]);
+    await brews.start(confirmStepStart(startBrew(recipe, 1, false), T0));
+    const alerts = await renderBrew("/", db);
+    await screen.findByText(t("brew.end"));
+    expect(screen).toHavePathname("/");
+    expect(alerts.soundPlaying).toBe(false);
+
+    await comeBackAfter(51 * MIN);
+    await waitFor(() => expect(screen).toHavePathname("/brew"));
+    expect(alerts.soundPlaying).toBe(true);
+
+    // Saindo da aba com o alarme tocando, o app não puxa de volta.
+    await act(async () => router.navigate("/"));
+    await comeBackAfter(MIN);
+    expect(screen).toHavePathname("/");
+    expect(alerts.soundPlaying).toBe(true);
+  });
+
+  it("o toque numa notificação que abriu o app (partida a frio) abre a aba Brassagem", async () => {
+    const { db, brews } = await setup();
+    await brews.start(startBrew(sample(), 1, false));
+    setLastNotificationResponse({});
+    await renderBrew("/", db);
+    await waitFor(() => expect(screen).toHavePathname("/brew"));
+    expect(await screen.findByText(t("brew.tempReached"))).toBeTruthy();
   });
 });
 
 describe("tela ligada", () => {
   it("escolhida no preparo, liga; desligada no interruptor, solta", async () => {
     const { db } = await setup();
-    await renderBrew("/recipes/brew?recipeId=1", db);
+    await renderBrew("/brew?recipeId=1", db);
     await fireEvent(
       await screen.findByLabelText(t("brew.keepAwake")),
       "valueChange",
@@ -476,7 +530,7 @@ describe("tela ligada", () => {
 
   it("sem a escolha, não liga", async () => {
     const { db } = await setup();
-    await renderBrew("/recipes/brew?recipeId=1", db);
+    await renderBrew("/brew?recipeId=1", db);
     await press(t("brew.start"));
     await screen.findByText(t("brew.tempReached"));
     expect(screen.queryByTestId("keep-awake")).toBeNull();
@@ -487,7 +541,7 @@ describe("encerrar e descartar", () => {
   it("encerrar pede confirmação, apaga a brassagem e cancela os alarmes", async () => {
     const { db, brews } = await setup();
     await brews.start(confirmStepStart(startBrew(sample(), 1, true), T0));
-    const alerts = await renderBrew("/recipes/brew", db);
+    const alerts = await renderBrew("/brew", db);
     await screen.findByTestId("keep-awake");
 
     await press(t("brew.end"));
@@ -517,7 +571,7 @@ describe("encerrar e descartar", () => {
         "INSERT INTO app_state (key, updated_at, data) VALUES ('active_brew', 1, ?)",
         [data],
       );
-      await renderBrew("/recipes/brew?recipeId=1", db);
+      await renderBrew("/brew?recipeId=1", db);
       expect(await screen.findByText(t(key))).toBeTruthy();
       expect(screen.queryByText(t("brew.start"))).toBeNull();
 

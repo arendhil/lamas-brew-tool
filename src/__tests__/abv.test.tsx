@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
-import AbvScreen from "../app/abv";
+import AbvScreen from "../app/(calculators)/abv";
 import { t } from "../i18n";
 
 const field = (key: Parameters<typeof t>[0]) => screen.getByLabelText(t(key));

@@ -14,6 +14,7 @@ import { RecipeEstimates } from "@/components/recipe-estimates";
 import { t, type MessageKey } from "@/i18n";
 import { formatDecimal } from "@/i18n/number";
 import { fermentableKindText, timingText } from "@/i18n/recipe-text";
+import { BREW_ROUTE } from "@/brew/notification-tap";
 import { useRecipeStore } from "@/storage/recipe-store-context";
 import {
   RecipeNotFoundError,
@@ -292,14 +293,14 @@ export default function RecipeScreen() {
               >
                 <Text style={styles.buttonText}>{t("recipe.duplicate")}</Text>
               </Pressable>
-              {/* Abre o preparo; a brassagem só começa com outro toque, lá. */}
+              {/* Leva à aba Brassagem, no preparo; a brassagem só começa com outro toque, lá. */}
               <Pressable
                 accessibilityRole="button"
                 accessibilityState={{ disabled: busy }}
                 disabled={busy}
                 onPress={() =>
-                  router.push({
-                    pathname: "/recipes/brew",
+                  router.navigate({
+                    pathname: BREW_ROUTE,
                     params: { recipeId: String(stored.id) },
                   })
                 }

@@ -1,7 +1,6 @@
 // Textos em pt-BR. Este dicionário define as chaves válidas (ver MessageKey em ./index).
 export const ptBR = {
   "app.name": "Lamas Brew Tool",
-  "home.title": "Início",
   "home.subtitle": "Ferramentas para quem faz cerveja em casa.",
   "home.calculators": "Calculadoras",
   "home.about": "Sobre",
@@ -182,7 +181,6 @@ export const ptBR = {
   "yeast.sachetsToBuy": "Sachês a usar",
   "yeast.packsToBuy": "Pacotes a usar",
   "yeast.actualRate": "Taxa real com esses pacotes",
-  "home.recipes": "Receitas",
   "recipes.title": "Receitas",
   "recipes.new": "Nova receita",
   "recipes.empty":
@@ -374,4 +372,10 @@ export const ptBR = {
   "brew.reminder.day": "{stage}, dia {day}: {item}",
   "brew.reminder": "{stage}: {item}",
   "brew.channelName": "Alarmes da brassagem",
+  "tabs.calculators": "Calculadoras",
+  "tabs.recipes": "Receitas",
+  "tabs.brew": "Brassagem",
+  "tabs.about": "Sobre",
+  "brew.noneHint":
+    'A brassagem começa pela tela de uma receita, em "Começar brassagem".',
 } as const;

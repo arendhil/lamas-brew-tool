@@ -1,145 +1,125 @@
-import { fireEvent } from "@testing-library/react-native";
-import { renderRouter, screen } from "expo-router/testing-library";
+// Abas e navegação (tarefas 0004 e 0018). O app inteiro é montado por `renderApp`: as abas nativas montam todas
+// ao abrir, cada uma com a sua pilha.
+import { act, fireEvent, waitFor } from "@testing-library/react-native";
+import { router } from "expo-router";
+import { screen } from "expo-router/testing-library";
 
-import AbvScreen from "../app/abv";
-import AboutScreen from "../app/about";
-import ConverterScreen from "../app/converter";
-import HydrometerScreen from "../app/hydrometer";
-import CarbonationScreen from "../app/carbonation";
-import IbuScreen from "../app/ibu";
-import HomeScreen from "../app/index";
-import RefractometerScreen from "../app/refractometer";
-import YeastScreen from "../app/yeast";
-import RootLayout from "../app/_layout";
-import RecipesScreen from "../app/recipes/index";
-import { fakeBrewAlerts } from "../brew/fake-brew-alerts";
-import { RecipesStack } from "../components/recipes-stack";
-import { t } from "../i18n";
-import { migrate } from "../storage/database";
-import { nodeDatabase } from "../storage/node-database";
+import { t, type MessageKey } from "../i18n";
+import { renderApp } from "../testing/render-app";
 
-describe("navegação", () => {
-  it("vai do Início para o Sobre", async () => {
-    await renderRouter({
-      _layout: RootLayout,
-      index: HomeScreen,
-      about: AboutScreen,
-    });
+type Node = {
+  type: string;
+  props: Record<string, unknown>;
+  children?: unknown;
+};
 
+/** Títulos das abas montadas (os elementos nativos da barra levam o título da aba). */
+function tabTitles(): string[] {
+  const titles: string[] = [];
+  const visit = (node: unknown) => {
+    if (node === null || typeof node !== "object") return;
+    if (Array.isArray(node)) {
+      node.forEach(visit);
+      return;
+    }
+    const element = node as Node;
+    if (element.type.startsWith("RNSTabsScreen")) {
+      titles.push(String(element.props.title));
+    }
+    visit(element.children);
+  };
+  visit(screen.toJSON());
+  return titles;
+}
+
+const CALCULATORS: readonly [string, MessageKey, MessageKey][] = [
+  ["/converter", "converter.title", "converter.hint"],
+  ["/hydrometer", "hydrometer.title", "hydrometer.hint"],
+  ["/abv", "abv.title", "abv.hint"],
+  ["/refractometer", "refractometer.title", "refractometer.hint"],
+  ["/ibu", "ibu.title", "ibu.hint"],
+  ["/carbonation", "carbonation.title", "carbonation.hint"],
+  ["/yeast", "yeast.title", "yeast.hint"],
+];
+
+describe("abas", () => {
+  it("abre na aba Calculadoras, com as quatro abas", async () => {
+    await renderApp("/");
     expect(screen).toHavePathname("/");
-    await fireEvent.press(screen.getByText(t("home.about")));
-
-    expect(screen).toHavePathname("/about");
-    expect(screen.getByText(t("about.description"))).toBeTruthy();
+    expect(tabTitles()).toEqual([
+      t("tabs.calculators"),
+      t("tabs.recipes"),
+      t("tabs.brew"),
+      t("tabs.about"),
+    ]);
+    // Receitas e Sobre não são mais botões do menu: são abas.
+    expect(
+      screen.queryByRole("button", { name: t("tabs.recipes") }),
+    ).toBeNull();
   });
 
-  it("vai do Início para o Conversor de unidades", async () => {
-    await renderRouter({
-      _layout: RootLayout,
-      index: HomeScreen,
-      converter: ConverterScreen,
-    });
+  it.each(CALCULATORS)(
+    "vai da aba Calculadoras para %s",
+    async (path, titleKey, hintKey) => {
+      await renderApp("/");
+      await fireEvent.press(screen.getByText(t(titleKey)));
+      expect(screen).toHavePathname(path);
+      expect(screen.getByText(t(hintKey))).toBeTruthy();
+    },
+  );
 
+  it("o Sobre, as Receitas e a Brassagem abrem pelas abas", async () => {
+    await renderApp("/");
+    await act(async () => router.navigate("/about"));
+    expect(screen).toHavePathname("/about");
+    expect(screen.getByText(t("about.description"))).toBeTruthy();
+
+    await act(async () => router.navigate("/recipes"));
+    expect(screen).toHavePathname("/recipes");
+    expect(await screen.findByText(t("recipes.empty"))).toBeTruthy();
+
+    await act(async () => router.navigate("/brew"));
+    expect(screen).toHavePathname("/brew");
+    expect(screen.getByText(t("brew.none"))).toBeTruthy();
+    expect(screen.getByText(t("brew.noneHint"))).toBeTruthy();
+  });
+
+  it("trocar de aba mantém a tela aberta em cada uma", async () => {
+    await renderApp("/");
+    await fireEvent.press(screen.getByText(t("ibu.title")));
+    expect(screen).toHavePathname("/ibu");
+
+    await act(async () => router.navigate("/about"));
+    expect(screen).toHavePathname("/about");
+    // A aba Calculadoras continua com o IBU aberto.
+    expect(screen.getByText(t("ibu.hint"))).toBeTruthy();
+
+    await act(async () => router.navigate("/ibu"));
+    expect(screen).toHavePathname("/ibu");
+  });
+});
+
+describe("calculadoras sem depender do banco", () => {
+  it("com o banco ainda abrindo, as calculadoras funcionam e as abas do banco esperam", async () => {
+    await renderApp("/", { open: () => new Promise(() => undefined) });
+    // Receitas e Brassagem mostram o carregando.
+    expect(screen.getAllByText(t("recipes.loading"))).toHaveLength(2);
     await fireEvent.press(screen.getByText(t("converter.title")));
-
-    expect(screen).toHavePathname("/converter");
     expect(screen.getByText(t("converter.hint"))).toBeTruthy();
   });
 
-  it("vai do Início para a Correção de temperatura do densímetro", async () => {
-    await renderRouter({
-      _layout: RootLayout,
-      index: HomeScreen,
-      hydrometer: HydrometerScreen,
+  it("com o banco em erro, as calculadoras funcionam e a Brassagem mostra o erro", async () => {
+    await renderApp("/", {
+      open: () => Promise.reject(new Error("banco indisponível")),
     });
-
-    await fireEvent.press(screen.getByText(t("hydrometer.title")));
-
-    expect(screen).toHavePathname("/hydrometer");
-    expect(screen.getByText(t("hydrometer.hint"))).toBeTruthy();
-  });
-
-  it("vai do Início para o ABV por densímetro", async () => {
-    await renderRouter({
-      _layout: RootLayout,
-      index: HomeScreen,
-      abv: AbvScreen,
-    });
-
+    await waitFor(() =>
+      expect(screen.getAllByText(t("recipes.openError"))).toHaveLength(2),
+    );
+    await act(async () => router.navigate("/brew"));
+    expect(screen).toHavePathname("/brew");
+    await act(async () => router.navigate("/"));
     await fireEvent.press(screen.getByText(t("abv.title")));
-
     expect(screen).toHavePathname("/abv");
     expect(screen.getByText(t("abv.hint"))).toBeTruthy();
-  });
-
-  it("vai do Início para o Refratômetro", async () => {
-    await renderRouter({
-      _layout: RootLayout,
-      index: HomeScreen,
-      refractometer: RefractometerScreen,
-    });
-
-    await fireEvent.press(screen.getByText(t("refractometer.title")));
-
-    expect(screen).toHavePathname("/refractometer");
-    expect(screen.getByText(t("refractometer.hint"))).toBeTruthy();
-  });
-
-  it("vai do Início para o IBU", async () => {
-    await renderRouter({
-      _layout: RootLayout,
-      index: HomeScreen,
-      ibu: IbuScreen,
-    });
-
-    await fireEvent.press(screen.getByText(t("ibu.title")));
-
-    expect(screen).toHavePathname("/ibu");
-    expect(screen.getByText(t("ibu.hint"))).toBeTruthy();
-  });
-
-  it("vai do Início para a carbonatação", async () => {
-    await renderRouter({
-      _layout: RootLayout,
-      index: HomeScreen,
-      carbonation: CarbonationScreen,
-    });
-
-    await fireEvent.press(screen.getByText(t("carbonation.title")));
-
-    expect(screen).toHavePathname("/carbonation");
-    expect(screen.getByText(t("carbonation.hint"))).toBeTruthy();
-  });
-
-  it("vai do Início para a inoculação", async () => {
-    await renderRouter({
-      _layout: RootLayout,
-      index: HomeScreen,
-      yeast: YeastScreen,
-    });
-
-    await fireEvent.press(screen.getByText(t("yeast.title")));
-
-    expect(screen).toHavePathname("/yeast");
-    expect(screen.getByText(t("yeast.hint"))).toBeTruthy();
-  });
-
-  it("vai do Início para as Receitas (banco em memória)", async () => {
-    const db = nodeDatabase();
-    await migrate(db);
-    const open = async () => db;
-    await renderRouter({
-      _layout: RootLayout,
-      index: HomeScreen,
-      "recipes/_layout": () => (
-        <RecipesStack open={open} alerts={fakeBrewAlerts()} />
-      ),
-      "recipes/index": RecipesScreen,
-    });
-
-    await fireEvent.press(screen.getByText(t("home.recipes")));
-
-    expect(screen).toHavePathname("/recipes");
-    expect(await screen.findByText(t("recipes.empty"))).toBeTruthy();
   });
 });

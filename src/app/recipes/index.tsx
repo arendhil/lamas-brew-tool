@@ -1,8 +1,9 @@
-import { Link, useFocusEffect } from "expo-router";
+import { Link, router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { t } from "@/i18n";
+import { BREW_ROUTE } from "@/brew/notification-tap";
 import { type ParsedBrewSession } from "@/brewing";
 import {
   useActiveBrewStore,
@@ -67,15 +68,18 @@ export default function RecipesScreen() {
       contentContainerStyle={styles.content}
     >
       {brew !== undefined && (
-        <Link href="/recipes/brew" asChild>
-          <Pressable accessibilityRole="button" style={styles.button}>
-            <Text style={styles.buttonText}>
-              {brew.status === "ok"
-                ? t("recipes.activeBrew", { name: brew.session.recipe.name })
-                : t("recipes.activeBrewUnreadable")}
-            </Text>
-          </Pressable>
-        </Link>
+        // `navigate` leva à aba Brassagem sem empilhar outra tela de brassagem (tarefa 0018).
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.navigate(BREW_ROUTE)}
+          style={styles.button}
+        >
+          <Text style={styles.buttonText}>
+            {brew.status === "ok"
+              ? t("recipes.activeBrew", { name: brew.session.recipe.name })
+              : t("recipes.activeBrewUnreadable")}
+          </Text>
+        </Pressable>
       )}
       <Link href="/recipes/edit" asChild>
         <Pressable accessibilityRole="button" style={styles.button}>

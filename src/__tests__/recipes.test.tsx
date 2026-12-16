@@ -1,17 +1,11 @@
 import { act, fireEvent, waitFor } from "@testing-library/react-native";
 import { router } from "expo-router";
-import { renderRouter, screen } from "expo-router/testing-library";
+import { screen } from "expo-router/testing-library";
 import { Alert, type AlertButton } from "react-native";
 
 import { newRecipe, type Recipe } from "../brewing";
-import { fakeBrewAlerts } from "../brew/fake-brew-alerts";
-import { RecipesStack } from "../components/recipes-stack";
 import { t } from "../i18n";
-import RootLayout from "../app/_layout";
-import HomeScreen from "../app/index";
-import RecipeScreen from "../app/recipes/[id]";
-import EditRecipeScreen from "../app/recipes/edit";
-import RecipesScreen from "../app/recipes/index";
+import { renderApp } from "../testing/render-app";
 import {
   NewerDatabaseError,
   migrate,
@@ -31,24 +25,12 @@ async function freshDatabase(): Promise<Setup> {
   return { db, store: createRecipeStore(db) };
 }
 
+/** O app inteiro (tarefa 0018), aberto em `initialUrl`, com o banco que `open` devolve. */
 async function renderRecipes(
   initialUrl: string,
   open: () => Promise<Database>,
 ): Promise<void> {
-  const RecipesLayout = () => (
-    <RecipesStack open={open} alerts={fakeBrewAlerts()} />
-  );
-  await renderRouter(
-    {
-      _layout: RootLayout,
-      index: HomeScreen,
-      "recipes/_layout": RecipesLayout,
-      "recipes/index": RecipesScreen,
-      "recipes/[id]": RecipeScreen,
-      "recipes/edit": EditRecipeScreen,
-    },
-    { initialUrl },
-  );
+  await renderApp(initialUrl, { open });
 }
 
 function sample(overrides: Partial<Recipe> = {}): Recipe {
@@ -407,16 +389,20 @@ describe("abertura do banco", () => {
       if (attempts === 1) throw new Error("falhou");
       return db;
     });
-    expect(await screen.findByText(t("recipes.openError"))).toBeTruthy();
-    await fireEvent.press(screen.getByText(t("recipes.retry")));
+    // As abas Receitas e Brassagem dependem do banco: as duas mostram o erro; uma tentativa vale para as duas.
+    expect(await screen.findAllByText(t("recipes.openError"))).toHaveLength(2);
+    await fireEvent.press(screen.getAllByText(t("recipes.retry"))[0]!);
     expect(await screen.findByText(t("recipes.empty"))).toBeTruthy();
+    expect(screen.getByText(t("brew.none"))).toBeTruthy();
   });
 
   it("banco de versão mais nova: explica e não oferece nada", async () => {
     await renderRecipes("/recipes", async () => {
       throw new NewerDatabaseError(9);
     });
-    expect(await screen.findByText(t("recipes.newerDatabase"))).toBeTruthy();
+    expect(await screen.findAllByText(t("recipes.newerDatabase"))).toHaveLength(
+      2,
+    );
     expect(screen.queryByText(t("recipes.retry"))).toBeNull();
     expect(screen.queryByText(t("recipes.new"))).toBeNull();
   });

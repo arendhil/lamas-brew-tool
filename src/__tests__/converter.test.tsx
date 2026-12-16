@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
-import ConverterScreen from "../app/converter";
+import ConverterScreen from "../app/(calculators)/converter";
 import { t } from "../i18n";
 
 function field(quantity: string, unit: string) {

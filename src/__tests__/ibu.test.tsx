@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
-import IbuScreen from "../app/ibu";
+import IbuScreen from "../app/(calculators)/ibu";
 import { t } from "../i18n";
 
 type HopField = "ibu.hopMass" | "ibu.hopAlpha" | "ibu.hopMinutes";

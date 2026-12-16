@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
-import YeastScreen from "../app/yeast";
+import YeastScreen from "../app/(calculators)/yeast";
 import { t } from "../i18n";
 
 type Key = Parameters<typeof t>[0];

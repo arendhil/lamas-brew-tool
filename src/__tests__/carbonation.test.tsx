@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 
-import CarbonationScreen from "../app/carbonation";
+import CarbonationScreen from "../app/(calculators)/carbonation";
 import { t } from "../i18n";
 
 type Key = Parameters<typeof t>[0];

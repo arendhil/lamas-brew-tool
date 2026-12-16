@@ -6,12 +6,20 @@
 type Listener = (response: unknown) => void;
 
 const listeners = new Set<Listener>();
+let lastResponse: unknown = null;
 
-export function getLastNotificationResponse(): null {
-  return null;
+export function getLastNotificationResponse(): unknown {
+  return lastResponse;
 }
 
-export function clearLastNotificationResponse(): void {}
+export function clearLastNotificationResponse(): void {
+  lastResponse = null;
+}
+
+/** Só para os testes (tarefa 0018): a notificação que abriu o app, para a partida a frio. */
+export function setLastNotificationResponse(response: unknown): void {
+  lastResponse = response;
+}
 
 export function addNotificationResponseReceivedListener(listener: Listener): {
   remove: () => void;

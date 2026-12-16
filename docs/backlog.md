@@ -11,7 +11,7 @@ Quando vira tarefa, a coluna "Tarefa" recebe o link.
 | 2026-12-09 | 0002, paranoico item 10 | `.claude/settings.json` libera `Edit/Write(docs/tarefas/**)`, mais do que a exceção da trava (só a tarefa corrente e o `README.md`): permite editar tarefas fechadas, inclusive planos aprovados, sem pedido de permissão. | |
 | 2026-12-10 | 0002, fechamento | Reavaliar as 22 vulnerabilidades moderadas do `npm audit` (`minimatch` antigo via `jest`/`jest-expo` e `@expo/fingerprint`) quando o SDK atualizar. | |
 | 2026-12-10 | 0004 | Tema escuro: hoje há um tema único (claro, `userInterfaceStyle: "light"`). | |
-| 2026-12-10 | 0004 | Trocar a navegação em pilha por abas quando houver Receitas (Fase 2). | 0018 |
+| 2026-12-10 | 0004 | Trocar a navegação em pilha por abas quando houver Receitas (Fase 2). | [0018](tarefas/0018-abas.md) |
 | 2026-12-10 | 0004, enxugador item 7 | Reavaliar `experiments.typedRoutes` (rotas tipadas); rejeitado agora porque o typecheck dependeria de `.expo/types`, gerado e ignorado. | |
 | 2026-12-10 | 0004, paranoico item 7 | Regra para a Fase 2: nenhuma rota executa ação destrutiva (ex.: excluir receita) a partir de parâmetros, porque toda rota pode ser aberta por deep link (`scheme` `lamasbrewtool`). | |
 | 2026-12-10 | 0004, paranoico item 7 | Conferir ou desativar a rota de depuração `_sitemap` do expo-router em produção, antes da Fase 5. | |
@@ -42,3 +42,5 @@ Quando vira tarefa, a coluna "Tarefa" recebe o link.
 | 2026-12-15 | 0017, discussão | Whirlpool e resfriamento com cronômetro no modo brassagem. Hoje o whirlpool aparece só como lembrete no fim. | |
 | 2026-12-15 | 0017, paranoico itens 2, 3 e 8 | Conferir num aparelho, com build nativo (EAS): a notificação com o som próprio (`assets/sounds/alarm.wav`, PCM de 24 bits; se não tocar no Android, converter para 16 bits e trocar o id do canal), o alarme exato no Android 14+, o toque numa notificação abrindo a brassagem com o app fechado e o manifesto com as permissões esperadas (`SCHEDULE_EXACT_ALARM` e as do `expo-notifications`, sem `RECORD_AUDIO`). | |
 | 2026-12-15 | 0017, discussão | Notificação "time sensitive" no iOS, que passa pelo modo foco (capacidade extra da Apple). | |
+| 2026-12-15 | 0018 | Selo na aba Brassagem quando há brassagem ativa. | |
+| 2026-12-15 | 0018, fechamento | Conferir as abas num aparelho: ícones Material (Android) e SF Symbols (iOS), cores da barra, troca de aba quando um alarme vence e o toque numa notificação com o app fechado. Os testes rodam as abas nativas no Jest, sem o desenho real. | |

@@ -48,11 +48,11 @@ cronômetro antes do PDF; parte da Fase 3 vem para cá:
    ferver"), cronômetro pelo relógio, notificações locais agendadas (tocam em segundo plano), som contínuo até
    "feito" com o app aberto e tela ligada com a concordância da pessoa — feita (0017), só mostura e fervura;
    whirlpool e resfriamento com cronômetro ficaram no backlog.
-4. Abas no lugar da pilha (item da 0004) — tarefa 0018.
+4. Abas no lugar da pilha (item da 0004): Calculadoras, Receitas, Brassagem e Sobre, abas nativas — feita (0018).
 
 ## Fase 3 — Modo brassagem
 O cronômetro, os alarmes e a tela ligada entram na fatia 3 da Fase 2 (tarefa 0017). Fica aqui o registro por
-lote.
+lote, que deve entrar na aba Brassagem (tarefa 0018).
 - Linha do tempo da receita (rampas de mostura, fervura, adições de lúpulo).
 - Timers com notificações locais, que funcionam com o app em segundo plano.
 - Registro de medições reais (OG/FG medidas, observações) por lote.

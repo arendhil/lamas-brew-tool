@@ -1,5 +1,5 @@
 import { useKeepAwake } from "expo-keep-awake";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Alert,
@@ -32,6 +32,7 @@ import {
   type BrewStep,
   type Recipe,
 } from "@/brewing";
+import { BREW_ROUTE } from "@/brew/notification-tap";
 import {
   useBrewAlerts,
   type AlarmNotification,
@@ -154,7 +155,10 @@ async function syncQuietly(
 // ---------------------------------------------------------------------------------------------------
 // Peças da tela
 
-/** Tela ligada enquanto montado; desmontar (desligar o interruptor, encerrar ou sair) a libera. */
+/**
+ * Tela ligada enquanto montado. Com as abas (tarefa 0018) a tela da brassagem fica montada em qualquer aba, então
+ * a tela fica ligada do começo ao fim da brassagem; desligar o interruptor ou encerrar a libera.
+ */
 function KeepAwake() {
   useKeepAwake();
   return <View testID="keep-awake" />;
@@ -234,6 +238,10 @@ function PermissionWarnings({
 /**
  * Modo brassagem (tarefa 0017). Uma rota só: com brassagem ativa, mostra o andamento; sem ela e com o
  * `recipeId` de uma receita legível, mostra o preparo. Começar sempre depende de um toque.
+ *
+ * Na aba Brassagem (tarefa 0018) a tela fica montada o tempo todo, mesmo com outra aba na frente: o som toca em
+ * qualquer aba, e um alarme que vence leva o app para esta aba (uma vez por alarme). O `recipeId` é limpo ao
+ * começar e ao encerrar, para uma volta ao primeiro plano não reabrir um preparo antigo.
  */
 export default function BrewScreen() {
   const { recipeId: rawRecipeId } = useLocalSearchParams();
@@ -321,11 +329,23 @@ export default function BrewScreen() {
   const due = session === undefined ? [] : dueAlarms(session, now);
   const ringing = due.length > 0;
 
-  // Som em repetição enquanto houver alarme vencido sem "Feito"; para ao sair da tela.
+  // Som em repetição enquanto houver alarme vencido sem "Feito", em qualquer aba.
   useEffect(() => {
     if (ringing) alerts.startSound();
     else alerts.stopSound();
   }, [ringing, alerts]);
+
+  // Um alarme que vence pela primeira vez traz o app para esta aba (decisão do usuário, 0018). Se a pessoa sair
+  // da aba com ele tocando, o app só volta a trazê-la no próximo alarme.
+  const announced = useRef(new Set<string>());
+  const dueKey = due.map((alarm) => alarm.id).join(",");
+  useEffect(() => {
+    if (dueKey === "") return;
+    const fresh = dueKey.split(",").filter((id) => !announced.current.has(id));
+    if (fresh.length === 0) return;
+    for (const id of fresh) announced.current.add(id);
+    router.navigate(BREW_ROUTE);
+  }, [dueKey]);
   useEffect(() => () => alerts.stopSound(), [alerts]);
 
   const run = async (task: () => Promise<void>) => {
@@ -363,6 +383,7 @@ export default function BrewScreen() {
       alerts.stopSound();
       await syncQuietly(alerts, undefined);
       setLoad({ status: "none" });
+      router.setParams({ recipeId: undefined });
     });
   };
 
@@ -403,6 +424,9 @@ export default function BrewScreen() {
         <Text accessibilityRole="alert" style={styles.body}>
           {t(key)}
         </Text>
+        {load.status === "none" && (
+          <Text style={styles.body}>{t("brew.noneHint")}</Text>
+        )}
         {load.status === "failed" && (
           <Button label={t("recipes.retry")} onPress={reload} />
         )}
@@ -452,6 +476,7 @@ export default function BrewScreen() {
         }
         setNow(Date.now());
         setLoad({ status: "active", session: fresh });
+        router.setParams({ recipeId: undefined });
         await syncQuietly(alerts, fresh);
       });
     };
