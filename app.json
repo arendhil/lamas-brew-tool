@@ -40,6 +40,12 @@
           "sounds": ["./assets/sounds/alarm.wav"]
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "6137e9b3-6355-434e-a904-2af0e58f86a8"
+      }
+    },
+    "owner": "mrigon"
   }
 }

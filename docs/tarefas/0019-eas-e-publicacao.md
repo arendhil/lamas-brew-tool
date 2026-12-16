@@ -255,6 +255,34 @@ Merge e push só com pedido seu.
    Expo e não são usadas pelo app. Bloqueá-las mudaria o `app.json` além do plano, então nada foi feito: a
    conferência no APK (passo 8) diz quais chegam ao aparelho, e a decisão fica para o fechamento ou para a 0021
    ("Segurança dos dados").
+2. **2026-12-16, commit 1 feito:** `7452ee3` ("Tarefa 0019: configuração do EAS"), com `npm run check` em 29
+   suítes e 640 testes.
+3. **2026-12-16, desvio 1 (plano v2):** o `eas init` do usuário alterou o `app.json` além do previsto. O plano
+   esperava só `extra.eas.projectId` e talvez `owner`. Vieram também:
+   - `android.permissions` com `MODIFY_AUDIO_SETTINGS`, que o plugin do `expo-audio` já acrescenta no build;
+   - `extra.router.asyncRoutes.web: true`, valor que o plugin do `expo-router` já injeta (e o app não tem web);
+   - as listas curtas reformatadas em várias linhas (fora do padrão do Prettier).
+
+   O `owner` é `mrigon` (conta pessoal no Expo), e não uma organização da Ilex Games. Nenhum outro arquivo mudou.
+   O trabalho parou sem mexer no `app.json`; foi pedido o plano v2.1.
+
+### Plano v2.1
+Muda só o passo 5 de "Comandos" (commit 2). O resto do plano v2 continua valendo.
+- No `app.json`, ficam do `eas init` só `extra.eas.projectId` e `owner`. Saem `MODIFY_AUDIO_SETTINGS` de
+  `android.permissions` e o bloco `extra.router`, que repetem o que os plugins já fazem no build. O arquivo volta
+  ao formato do Prettier (`npx prettier --write app.json`).
+- `npm run check` e o commit 2: "Tarefa 0019: projeto no EAS".
+- Sem teste novo: o teste da configuração já confere o identificador, a versão e as permissões.
+- O `owner` fica como o `eas init` gravou, conforme a decisão do usuário sobre a conta (pergunta abaixo).
+  Se a decisão for mover o projeto para uma organização da Ilex Games, isso é feito pelo usuário no site do
+  Expo, e o `owner` muda numa versão nova do plano.
+
+Decisão do usuário (2026-12-16): o projeto fica na conta pessoal (`owner` `mrigon`); pode ser transferido para
+uma organização depois, pelo site do Expo.
+
+**Aprovação do plano v2.1:** 2026-12-16 — "Aprovado"
+
+4. **2026-12-16, commit 2 (plano v2.1):** do `eas init`, ficaram só `extra.eas.projectId` e `owner`.
 
 ## 7. Fechamento
 - [ ] Arquivos tocados (lista) batem com o plano aprovado
