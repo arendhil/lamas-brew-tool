@@ -11,7 +11,8 @@
 Fatias da Fase 0 (o número de cada tarefa é dado quando ela é aberta):
 - feitas: esqueleto Expo (0002); quebras de linha e backlog (0003); navegação (expo-router), i18n (pt-BR)
   e tema básico (0004); documentação de arquitetura em Markdown + Mermaid (0012);
-- a seguir: EAS (perfis). Depende das decisões em aberto 1 e 3.
+- em andamento: EAS (perfis `preview` e `production`, identificador e versão) e o primeiro build de teste
+  (0019). Roteiro em `docs/publicacao.md`.
 
 Itens deixados para depois: ver `docs/backlog.md`.
 
@@ -64,10 +65,20 @@ lote, que deve entrar na aba Brassagem (tarefa 0018).
 - Ícones, splash e textos das lojas; política de privacidade.
 - Publicação na Google Play e na App Store via EAS Submit.
 
+Puxada para antes das Fases 3 e 4 (decisão de 2026-12-16, tarefa 0019), para trocar o app publicado pelo novo o
+quanto antes. Android primeiro; o iOS fica para depois. Fatias, nesta ordem:
+1. EAS e build de teste num aparelho — tarefa 0019.
+2. Tela Lojas, refeita com os dados atualizados (os do legado são de 2016) — tarefa 0020.
+3. Ficha da loja e envio: ícone, splash, textos, política de privacidade, "Segurança dos dados", alarme exato,
+   troca da chave de upload e envio do AAB — tarefa 0021.
+
 ## Decisões em aberto
-1. **Marca e cliente:** o app continua sendo da Lamas Brew Shop (marca, tela de lojas e links) ou vira um produto próprio? Quem publica nas lojas?
-2. **Tela de lojas:** manter (com dados atualizados), trocar por um link ou remover?
-3. **Plataformas:** Android e iOS desde o início? Haverá versão web (o Expo também gera web)?
+1. **Marca e cliente:** ~~o app continua sendo da Lamas Brew Shop ou vira um produto próprio? Quem publica?~~
+   Respondida em 2026-12-16 (0019): publica a Ilex Games, com a marca Lamas Brew Shop.
+2. **Tela de lojas:** ~~manter, trocar por um link ou remover?~~ Respondida em 2026-12-16 (0019): tela completa,
+   com os dados atualizados (tarefa 0020).
+3. **Plataformas:** ~~Android e iOS desde o início?~~ Respondida em 2026-12-16 (0019): Android primeiro, o iOS
+   depois. Versão web: em aberto.
 4. **Nuvem:** receitas só no aparelho, ou backup/sincronização numa fase futura?
 5. **Analytics:** usar algum (com consentimento) ou nenhum?
 6. **Idiomas:** só pt-BR no lançamento, ou também en/es?

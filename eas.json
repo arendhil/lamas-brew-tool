@@ -1,0 +1,10 @@
+{
+  "cli": { "appVersionSource": "remote", "requireCommit": true },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" }
+    },
+    "production": { "autoIncrement": true }
+  }
+}

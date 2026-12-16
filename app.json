@@ -2,7 +2,7 @@
   "expo": {
     "name": "Lamas Brew Tool",
     "slug": "lamas-brew-tool",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "scheme": "lamasbrewtool",
     "platforms": ["ios", "android"],
     "orientation": "portrait",
@@ -12,6 +12,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.ilexgames.LamasBrewTool",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -19,7 +20,8 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"]
+      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"],
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
     },
     "plugins": [
       "expo-router",
