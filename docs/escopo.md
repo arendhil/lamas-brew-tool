@@ -11,8 +11,8 @@
 Fatias da Fase 0 (o número de cada tarefa é dado quando ela é aberta):
 - feitas: esqueleto Expo (0002); quebras de linha e backlog (0003); navegação (expo-router), i18n (pt-BR)
   e tema básico (0004); documentação de arquitetura em Markdown + Mermaid (0012);
-- em andamento: EAS (perfis `preview` e `production`, identificador e versão) e o primeiro build de teste
-  (0019). Roteiro em `docs/publicacao.md`.
+- feita: EAS (perfis `preview` e `production`, identificador e versão) e o primeiro build de teste, conferido
+  no Android (0019). Roteiro em `docs/publicacao.md`.
 
 Itens deixados para depois: ver `docs/backlog.md`.
 
@@ -67,7 +67,7 @@ lote, que deve entrar na aba Brassagem (tarefa 0018).
 
 Puxada para antes das Fases 3 e 4 (decisão de 2026-12-16, tarefa 0019), para trocar o app publicado pelo novo o
 quanto antes. Android primeiro; o iOS fica para depois. Fatias, nesta ordem:
-1. EAS e build de teste num aparelho — tarefa 0019.
+1. EAS e build de teste num aparelho — feita (0019).
 2. Tela Lojas, refeita com os dados atualizados (os do legado são de 2016) — feita (0020), dentro da aba Sobre:
    loja virtual, Campinas e São Paulo.
 3. Ficha da loja e envio: ícone, splash, textos, política de privacidade, "Segurança dos dados", alarme exato,

@@ -1,6 +1,6 @@
 # 0019 — EAS e publicação
 
-- **Status:** em implementação
+- **Status:** fechada
 - **Aberta em:** 2026-12-16
 
 ## 1. Contexto
@@ -296,14 +296,20 @@ Muda só de onde sai o build e onde fica o fechamento. O resto do plano v2/v2.1 
 - O commit 3 de fechamento da 0019 fica em `feat/lojas`. Merge e push, das duas tarefas juntas, só com pedido do
   usuário.
 
-**Aprovação do plano v2.2:** pendente.
+**Aprovação do plano v2.2:** 2026-12-17 — "testado e aprovado. Pode fazer merge e apagar o branch."
+
+6. **2026-12-17, build de teste e conferências (passos 6 a 8):** o usuário gerou o APK `preview` a partir de
+   `feat/lojas`, instalou e testou no aparelho Android. Relato: "testado e aprovado" (geral, sem o resultado item
+   a item). O iOS não foi conferido (fica no backlog).
+7. **2026-12-17, permissões que vêm do modelo do Expo** (item 1 acima): armazenamento e sobrepor outros apps não
+   foram bloqueadas nesta tarefa. A decisão foi para a 0021 ("Segurança dos dados"), registrada no backlog.
 
 ## 7. Fechamento
-- [ ] Arquivos tocados (lista) batem com o plano aprovado
-- [ ] Testes passando (comando e resultado)
-- [ ] Documentação atualizada
-- [ ] `docs/arquitetura/` atualizada (o teste de arquitetura confere que cada módulo de `src/` é citado)
-- [ ] Erros e revisões registrados
-- [ ] Pendências deixadas para depois registradas em `docs/backlog.md` (ou "nenhuma")
-- [ ] Status "fechada"
-- [ ] Commit feito (hash)
+- [x] Arquivos tocados (lista) batem com o plano aprovado (v2, v2.1 e v2.2)
+- [x] Testes passando: `npm run check`, 31 suítes e 653 testes
+- [x] Documentação atualizada (`docs/publicacao.md`, `docs/escopo.md`, `docs/backlog.md`)
+- [x] `docs/arquitetura/` atualizada: sem mudança, nenhum módulo de `src/` criado, movido ou apagado
+- [x] Erros e revisões registrados
+- [x] Pendências deixadas para depois registradas em `docs/backlog.md`
+- [x] Status "fechada"
+- [x] Commit feito: commits 1 `7452ee3`, 2 `b38bfd4` e 3 "Tarefa 0019: EAS e build de teste"
