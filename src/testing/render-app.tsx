@@ -14,6 +14,7 @@ import RefractometerScreen from "@/app/(calculators)/refractometer";
 import YeastScreen from "@/app/(calculators)/yeast";
 import AboutLayout from "@/app/about/_layout";
 import AboutScreen from "@/app/about/index";
+import ShopsScreen from "@/app/about/shops";
 import BrewLayout from "@/app/brew/_layout";
 import BrewScreen from "@/app/brew/index";
 import RecipeScreen from "@/app/recipes/[id]";
@@ -90,6 +91,7 @@ export async function renderApp(
       "brew/index": BrewScreen,
       "about/_layout": AboutLayout,
       "about/index": AboutScreen,
+      "about/shops": ShopsScreen,
     },
     { initialUrl },
   );

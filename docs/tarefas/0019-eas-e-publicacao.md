@@ -283,6 +283,20 @@ uma organização depois, pelo site do Expo.
 **Aprovação do plano v2.1:** 2026-12-16 — "Aprovado"
 
 4. **2026-12-16, commit 2 (plano v2.1):** do `eas init`, ficaram só `extra.eas.projectId` e `owner`.
+5. **2026-12-17, pausa antes do build (passo 7):** o usuário pediu a tela Lojas (tarefa
+   [0020](0020-lojas.md)) antes do build de teste que vai para o cliente avaliar. O plano v2/v2.1 não previa a
+   pausa nem a branch da 0020 (item 1 do paranoico da 0020). Foi pedido o plano v2.2.
+
+### Plano v2.2
+Muda só de onde sai o build e onde fica o fechamento. O resto do plano v2/v2.1 continua valendo.
+- O build de teste (passo 7) sai da branch `feat/lojas` (criada a partir de `feat/eas`), depois do commit da 0020,
+  com `feat/lojas` em checkout (`requireCommit` garante que só o commitado vai para o EAS).
+- As conferências no aparelho (passo 8) incluem a tela Lojas: cada link abre o app certo (mapa, discador,
+  WhatsApp, e-mail) e o site https://lamasbrewshop.com.br.
+- O commit 3 de fechamento da 0019 fica em `feat/lojas`. Merge e push, das duas tarefas juntas, só com pedido do
+  usuário.
+
+**Aprovação do plano v2.2:** pendente.
 
 ## 7. Fechamento
 - [ ] Arquivos tocados (lista) batem com o plano aprovado

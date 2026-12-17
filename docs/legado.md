@@ -136,7 +136,9 @@ Rager ficou no backlog (sem fonte primária).
 
 ## Conteúdo institucional (tela "Lojas")
 
-Dados de 2016, **provavelmente desatualizados** ❓:
+Dados de 2016, atualizados na tarefa [0020](tarefas/0020-lojas.md) (2026-12-17): Belo Horizonte fechou; a loja
+virtual mudou para https://lamasbrewshop.com.br (o endereço antigo não existe mais); o SAC saiu. Os dados de 2016
+eram:
 - Loja virtual: loja.lamasbrewshop.com.br, SAC (19) 2517-6814.
 - Lojas físicas: Campinas, São Paulo, Belo Horizonte (endereço, horário, telefone, e-mail, mapa).
 

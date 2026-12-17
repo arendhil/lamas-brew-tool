@@ -378,4 +378,15 @@ export const ptBR = {
   "tabs.about": "Sobre",
   "brew.noneHint":
     'A brassagem começa pela tela de uma receita, em "Começar brassagem".',
+  "shops.title": "Lojas",
+  "shops.weekdays": "Segunda a sexta, das {open} às {close}",
+  "shops.saturday": "Sábado, das {open} às {close}",
+  "shops.closedHolidays": "Não abre em feriados",
+  "shops.action.site": "Abrir o site {value}",
+  "shops.action.map": "Ver no mapa: {value}",
+  "shops.action.phone": "Ligar para {value}",
+  "shops.action.whatsApp": "Abrir o WhatsApp {value}",
+  "shops.action.email": "Enviar e-mail para {value}",
+  "shops.openFailed":
+    "Não foi possível abrir. O dado na tela pode ser selecionado para copiar.",
 } as const;

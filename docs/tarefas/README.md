@@ -21,3 +21,4 @@ O status de cada tarefa fica no cabeçalho do próprio arquivo. Modelo: [`../mod
 - [0017 — Modo brassagem](0017-modo-brassagem.md)
 - [0018 — Abas](0018-abas.md)
 - [0019 — EAS e publicação](0019-eas-e-publicacao.md)
+- [0020 — Lojas](0020-lojas.md)

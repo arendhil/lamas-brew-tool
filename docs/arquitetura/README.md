@@ -22,6 +22,7 @@ flowchart TD
   theme["src/theme.ts: cores e espacamentos"]
   storage["src/storage: banco local (expo-sqlite)"]
   brew["src/brew: avisos da brassagem (notificacoes, som, permissoes)"]
+  content["src/content: dados da Lamas (lojas)"]
   app --> components
   app --> brewing
   app --> i18n
@@ -34,6 +35,7 @@ flowchart TD
   components --> storage
   app --> brew
   components --> brew
+  app --> content
 ```
 
 **Regra de pureza:** `src/brewing/` e `src/i18n/` não importam React, React Native, Expo, `@/` nem `..`. Assim,
@@ -81,8 +83,9 @@ entrada e na exibição (ver [fluxo de um campo](fluxo-de-um-campo.md)).
 | `src/app/recipes/edit.tsx` | editor: sem `id` cria; com `id` só edita receita existente e editável; estimativas fixas no topo | [0016](../tarefas/0016-telas-de-receita.md) |
 | `src/app/brew/_layout.tsx` | pilha da aba Brassagem, com o `StoreGate` | [0018](../tarefas/0018-abas.md) |
 | `src/app/brew/index.tsx` | modo brassagem: com brassagem ativa, o andamento (etapa, cronômetro, alarmes com "Feito", pausar, pular, encerrar, tela ligada); sem ela e com `recipeId`, o preparo (permissões e tela ligada). Fica montada em qualquer aba: o som e a tela ligada valem em todas, e um alarme novo traz o app para a aba | [0017](../tarefas/0017-modo-brassagem.md), [0018](../tarefas/0018-abas.md) |
-| `src/app/about/_layout.tsx` | pilha da aba Sobre | [0018](../tarefas/0018-abas.md) |
-| `src/app/about/index.tsx` | Sobre (versão do app) | 0004 |
+| `src/app/about/_layout.tsx` | pilha da aba Sobre (Sobre e Lojas) | [0018](../tarefas/0018-abas.md) |
+| `src/app/about/index.tsx` | Sobre (versão do app) e o botão "Lojas" | 0004, [0020](../tarefas/0020-lojas.md) |
+| `src/app/about/shops.tsx` | Lojas: a loja virtual e as lojas físicas, cada dado abre o site, o mapa, o discador, o WhatsApp ou o e-mail (`Linking.openURL`; se falhar, avisa); `openExternal` | [0020](../tarefas/0020-lojas.md) |
 
 ### `src/components/`
 | Arquivo | Papel |
@@ -134,6 +137,14 @@ chave/valor; a brassagem ativa é a chave `active_brew`, e a chave primária gar
 `node:sqlite` em memória (`node-database.ts`). Os testes de tela montam o app por `renderApp`
 (`src/testing/render-app.tsx`): `AppTabs` com esse banco e os avisos falsos no lugar de `src/app/_layout.tsx`.
 
+### `src/content/` (dados da Lamas, [0020](../tarefas/0020-lojas.md))
+| Arquivo | Papel |
+|---|---|
+| `src/content/shops.ts` | as lojas (dados enviados pelo usuário em 2026-12-17) e `shopActions`, que monta os links de cada uma (mapa, `tel:`, `wa.me`, `mailto:`, site); recusa telefone sem 10 ou 11 dígitos. Sem React |
+
+Os dados (nomes, endereços, horários) ficam aqui porque são da Lamas; os textos da interface, inclusive os
+horários montados, ficam no i18n.
+
 ### `src/i18n/` (puro) e tema
 | Arquivo | Papel |
 |---|---|
@@ -172,6 +183,8 @@ flowchart LR
   calc --> ibu["IBU"]
   calc --> carbonation["Carbonatacao"]
   calc --> yeast["Inoculacao"]
+  about --> shops["Lojas"]
+  shops -. "toque" .-> external(["Mapa, discador, WhatsApp, e-mail, site"])
   recipes --> recipe["Receita"]
   recipes --> edit["Editor (nova)"]
   recipe --> edit2["Editor (editar)"]
